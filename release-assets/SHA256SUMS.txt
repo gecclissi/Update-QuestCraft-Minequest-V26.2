@@ -1,0 +1,4 @@
+b675523fc316ba732df4402996304a2021a7bedc3af18e293be01c0a2c3cde52  vivecraft-26.2-VR.jar
+3c9253f56cc532eea4f5e34fdbab8de3308ff4ebf0e812d233c0f4e2097dd39f  vivecraft-26.1.2-VR.jar
+875329aeacc217268e2ddb6d1f8edf91ec9f4d05fc298dec9c1f38cbab5eac8d  sodium-26.2-fixed.jar
+9e48f283a2f02943fcc5e03486e9fc43f7a9b66afcbb012f681029cf192071c2  sodium-26.1.2-fixed.jar

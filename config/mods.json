@@ -1,0 +1,1840 @@
+{
+  "versions": [
+    {
+      "name": "26.2",
+      "coreMods": [
+        {
+          "slug": "Vivecraft",
+          "version": "26.2-VR-candidate",
+          "download_link": "bundled:pojlib/coremods/vivecraft-26.2-VR.jar"
+        },
+        {
+          "slug": "Fabric-API",
+          "version": "0.156.0+26.2",
+          "download_link": "https://cdn.modrinth.com/data/P7dR8mSH/versions/3gT0I5vt/fabric-api-0.156.0%2B26.2.jar"
+        }
+      ],
+      "defaultMods": [
+        {
+          "slug": "Sodium",
+          "version": "mc26.2-0.9.2-alpha.4-fabric",
+          "download_link": "bundled:pojlib/coremods/sodium-26.2-fixed.jar"
+        },
+        {
+          "slug": "Lithium",
+          "version": "mc26.2-0.25.3-fabric",
+          "download_link": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/f7vZ0VWU/lithium-fabric-0.25.3%2Bmc26.2.jar"
+        },
+        {
+          "slug": "Mod-Menu",
+          "version": "20.0.1",
+          "download_link": "https://cdn.modrinth.com/data/mOgUt4GM/versions/njXb639R/modmenu-20.0.1.jar"
+        },
+        {
+          "slug": "Sodium-Extra",
+          "version": "mc26.2-0.9.3+fabric",
+          "download_link": "https://cdn.modrinth.com/data/PtjYWJkn/versions/Fu02wj4x/sodium-extra-fabric-0.9.3%2Bmc26.2.jar"
+        },
+        {
+          "slug": "Reeses-Sodium-Options",
+          "version": "mc26.2-2.2.3+fabric",
+          "download_link": "https://cdn.modrinth.com/data/Bh37bMuy/versions/PH4SPorH/reeses-sodium-options-fabric-2.2.3%2Bmc26.2.jar"
+        },
+        {
+          "slug": "Dynamic-FPS",
+          "version": "3.11.9",
+          "download_link": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/pC2JjFw1/dynamic-fps-3.11.9%2Bminecraft-26.2.0-fabric.jar"
+        },
+        {
+          "slug": "Jade",
+          "version": "26.2.10+fabric",
+          "download_link": "https://cdn.modrinth.com/data/nvQzSEkH/versions/JB4B8a9g/Jade-mc26.2-Fabric-26.2.10.jar"
+        },
+        {
+          "slug": "AppleSkin",
+          "version": "3.0.10+mc26.2",
+          "download_link": "https://cdn.modrinth.com/data/EsAfCjCV/versions/uo5bAN1Y/appleskin-fabric-mc26.2-3.0.10.jar"
+        },
+        {
+          "slug": "Mouse-Tweaks",
+          "version": "26.2-2.31-fabric",
+          "download_link": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/jOiTBIaB/MouseTweaks-fabric-mc26.2-2.31.jar"
+        },
+        {
+          "slug": "Sound-Physics-Remastered",
+          "version": "fabric-1.5.1+26.2",
+          "download_link": "https://cdn.modrinth.com/data/qyVF9oeo/versions/d8iioMMp/sound-physics-remastered-fabric-1.5.1%2B26.2.jar"
+        },
+        {
+          "slug": "Visuality",
+          "version": "0.7.14+26.2",
+          "download_link": "https://cdn.modrinth.com/data/rI0hvYcd/versions/uO9xagp1/visuality-0.7.14%2B26.2.jar"
+        },
+        {
+          "slug": "Falling-Leaves",
+          "version": "2.0.7+26.1",
+          "download_link": "https://cdn.modrinth.com/data/WhbRG4iK/versions/JYRSvzQW/fallingleaves-2.0.7%2B26.1.jar"
+        },
+        {
+          "slug": "Continuity",
+          "version": "3.0.1+26.2",
+          "download_link": "https://cdn.modrinth.com/data/1IjD5062/versions/mgUN5Xz2/continuity-3.0.1%2B26.2.jar"
+        },
+        {
+          "slug": "Controlling",
+          "version": "26.2.2",
+          "download_link": "https://cdn.modrinth.com/data/xv94TkTM/versions/rAp2jljs/Controlling-fabric-26.2-26.2.2.jar"
+        },
+        {
+          "slug": "Cloth-Config",
+          "version": "26.2.155+fabric",
+          "download_link": "https://cdn.modrinth.com/data/9s6osm5g/versions/Nv3xnWXd/cloth-config-26.2.155.jar"
+        },
+        {
+          "slug": "Searchables",
+          "version": "1.0.1",
+          "download_link": "https://cdn.modrinth.com/data/fuuu3xnx/versions/bvFby61J/Searchables-fabric-26.2-1.0.1.jar"
+        }
+      ]
+    },
+    {
+      "name": "26.1.2",
+      "coreMods": [
+        {
+          "slug": "Vivecraft",
+          "version": "26.1.2-1.3.8",
+          "download_link": "bundled:pojlib/coremods/vivecraft-26.1.2-VR.jar"
+        },
+        {
+          "slug": "Fabric-API",
+          "version": "0.155.2+26.1.2",
+          "download_link": "https://cdn.modrinth.com/data/P7dR8mSH/versions/uLkEd5dr/fabric-api-0.155.2%2B26.1.2.jar"
+        }
+      ],
+      "defaultMods": [
+        {
+          "slug": "Sodium",
+          "version": "mc26.1.2-0.9.1-fabric",
+          "download_link": "bundled:pojlib/coremods/sodium-26.1.2-fixed.jar"
+        },
+        {
+          "slug": "Lithium",
+          "version": "mc26.1.2-0.24.7-fabric",
+          "download_link": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/Oqq8TOAV/lithium-fabric-0.24.7%2Bmc26.1.2.jar"
+        },
+        {
+          "slug": "Mod-Menu",
+          "version": "18.0.0",
+          "download_link": "https://cdn.modrinth.com/data/mOgUt4GM/versions/3rsoV1bk/modmenu-18.0.0.jar"
+        },
+        {
+          "slug": "Sodium-Extra",
+          "version": "mc26.1.2-0.9.3+fabric",
+          "download_link": "https://cdn.modrinth.com/data/PtjYWJkn/versions/q7UnsNa0/sodium-extra-fabric-0.9.3%2Bmc26.1.2.jar"
+        },
+        {
+          "slug": "Reeses-Sodium-Options",
+          "version": "mc26.1.2-2.2.3+fabric",
+          "download_link": "https://cdn.modrinth.com/data/Bh37bMuy/versions/laVM31w1/reeses-sodium-options-fabric-2.2.3%2Bmc26.1.2.jar"
+        },
+        {
+          "slug": "Dynamic-FPS",
+          "version": "3.11.7",
+          "download_link": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/HV67Kt1R/dynamic-fps-3.11.7%2Bminecraft-26.1.0-fabric.jar"
+        },
+        {
+          "slug": "Jade",
+          "version": "26.1.8+fabric",
+          "download_link": "https://cdn.modrinth.com/data/nvQzSEkH/versions/Bw2a8uFN/Jade-mc26.1-Fabric-26.1.8.jar"
+        },
+        {
+          "slug": "AppleSkin",
+          "version": "3.0.10+mc26.1.2",
+          "download_link": "https://cdn.modrinth.com/data/EsAfCjCV/versions/zLlqqiTA/appleskin-fabric-mc26.1.2-3.0.10.jar"
+        },
+        {
+          "slug": "Mouse-Tweaks",
+          "version": "26.1-2.31-fabric",
+          "download_link": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/EBIKCzuP/MouseTweaks-fabric-mc26.1-2.31.jar"
+        },
+        {
+          "slug": "Sound-Physics-Remastered",
+          "version": "fabric-1.5.1+26.1.2",
+          "download_link": "https://cdn.modrinth.com/data/qyVF9oeo/versions/y3vsp51g/sound-physics-remastered-fabric-1.5.1%2B26.1.2.jar"
+        },
+        {
+          "slug": "Visuality",
+          "version": "0.7.13+26.1",
+          "download_link": "https://cdn.modrinth.com/data/rI0hvYcd/versions/rjaBaaYV/visuality-0.7.13%2B26.1.jar"
+        },
+        {
+          "slug": "Falling-Leaves",
+          "version": "2.0.7+26.1",
+          "download_link": "https://cdn.modrinth.com/data/WhbRG4iK/versions/JYRSvzQW/fallingleaves-2.0.7%2B26.1.jar"
+        },
+        {
+          "slug": "Continuity",
+          "version": "3.0.1-beta.2+26.1",
+          "download_link": "https://cdn.modrinth.com/data/1IjD5062/versions/l1mM6Ov7/continuity-3.0.1-beta.2%2B26.1.jar"
+        },
+        {
+          "slug": "Controlling",
+          "version": "26.1.2.4",
+          "download_link": "https://cdn.modrinth.com/data/xv94TkTM/versions/JO2OaaFV/Controlling-fabric-26.1.2-26.1.2.4.jar"
+        },
+        {
+          "slug": "Cloth-Config",
+          "version": "26.1.154+fabric",
+          "download_link": "https://cdn.modrinth.com/data/9s6osm5g/versions/GFM8zh9J/cloth-config-26.1.154.jar"
+        },
+        {
+          "slug": "Searchables",
+          "version": "1.0.2",
+          "download_link": "https://cdn.modrinth.com/data/fuuu3xnx/versions/g7OQkxmL/Searchables-fabric-26.1.2-1.0.2.jar"
+        }
+      ]
+    },
+    {
+      "name": "1.21.11",
+      "coreMods": [
+        {
+          "slug": "Vivecraft",
+          "version": "1.3.7",
+          "download_link": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/6.0.1-1.21.11/vivecraft.jar"
+        },
+        {
+          "slug": "Fabric-API",
+          "version": "0.141.3+1.21.11",
+          "download_link": "https://cdn.modrinth.com/data/P7dR8mSH/versions/i5tSkVBH/fabric-api-0.141.3%2B1.21.11.jar"
+        }
+      ],
+      "defaultMods": [
+        {
+          "slug": "Sodium",
+          "version": "mc1.21.11-0.8.13-fabric",
+          "download_link": "https://cdn.modrinth.com/data/AANobbMI/versions/Ny3XyYle/sodium-fabric-0.8.13%2Bmc1.21.11.jar"
+        },
+        {
+          "slug": "Lithium",
+          "version": "mc1.21.11-0.21.4-fabric",
+          "download_link": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/Ow7wA0kG/lithium-fabric-0.21.4%2Bmc1.21.11.jar"
+        },
+        {
+          "slug": "BadOptimizations",
+          "version": "2.4.1",
+          "download_link": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/Q3Dusz2j/BadOptimizations-2.4.1-1.21.11.jar"
+        },
+        {
+          "slug": "zFastNoise",
+          "version": "1.0.29+1.21.11",
+          "download_link": "https://cdn.modrinth.com/data/OnlVIpq5/versions/iokxBbTT/zfastnoise-1.0.29%2B1.21.11.jar"
+        },
+        {
+          "slug": "Modernfix-mVUS",
+          "version": "5.26.2-build.1",
+          "download_link": "https://cdn.modrinth.com/data/TjSm1wrD/versions/6q6pkhVP/modernfix-5.26.2-build.1.jar"
+        },
+        {
+          "slug": "Better-Biome-Blend",
+          "version": "1.21.11-1.4.0-fabric",
+          "download_link": "https://cdn.modrinth.com/data/Rs6c7WyL/versions/U8nFJ6Uo/betterbiomeblend-fabric-1.21.11-1.4.0.jar"
+        },
+        {
+          "slug": "EntityCulling",
+          "version": "1.10.1",
+          "download_link": "https://cdn.modrinth.com/data/NNAgCjsB/versions/WORDhU8n/entityculling-fabric-1.10.1-mc1.21.11.jar"
+        },
+        {
+          "slug": "Simple-Voice-Chat",
+          "version": "fabric-1.21.11-2.6.17",
+          "download_link": "https://cdn.modrinth.com/data/9eGKb6K1/versions/ukcC8F72/voicechat-fabric-1.21.11-2.6.17.jar"
+        },
+        {
+          "slug": "Mod-Menu",
+          "version": "17.0.0",
+          "download_link": "https://cdn.modrinth.com/data/mOgUt4GM/versions/Tyk71iSw/modmenu-17.0.0.jar"
+        },
+        {
+          "slug": "Sodium-Extra",
+          "version": "mc1.21.11-0.9.3+fabric",
+          "download_link": "https://cdn.modrinth.com/data/PtjYWJkn/versions/taHK5pw1/sodium-extra-fabric-0.9.3%2Bmc1.21.11.jar"
+        },
+        {
+          "slug": "Reeses-Sodium-Options",
+          "version": "mc1.21.11-2.2.3+fabric",
+          "download_link": "https://cdn.modrinth.com/data/Bh37bMuy/versions/P0MH4cn0/reeses-sodium-options-fabric-2.2.3%2Bmc1.21.11.jar"
+        },
+        {
+          "slug": "Dynamic-FPS",
+          "version": "3.11.6",
+          "download_link": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/Fab7e5Th/dynamic-fps-3.11.6%2Bminecraft-1.21.11-fabric.jar"
+        },
+        {
+          "slug": "Jade",
+          "version": "21.1.6+fabric",
+          "download_link": "https://cdn.modrinth.com/data/nvQzSEkH/versions/swJhAyak/Jade-1.21.11-Fabric-21.1.6.jar"
+        },
+        {
+          "slug": "AppleSkin",
+          "version": "3.0.8+mc1.21.11",
+          "download_link": "https://cdn.modrinth.com/data/EsAfCjCV/versions/59ti1rvg/appleskin-fabric-mc1.21.11-3.0.8.jar"
+        },
+        {
+          "slug": "Xaeros-Minimap",
+          "version": "fabric-1.21.11-26.4.2",
+          "download_link": "https://cdn.modrinth.com/data/1bokaNcj/versions/8MdqDp18/xaerominimap-fabric-1.21.11-26.4.2.jar"
+        },
+        {
+          "slug": "Xaeros-World-Map",
+          "version": "fabric-1.21.11-1.44.2",
+          "download_link": "https://cdn.modrinth.com/data/NcUtCpym/versions/uuPYtgMh/xaeroworldmap-fabric-1.21.11-1.44.2.jar"
+        },
+        {
+          "slug": "Mouse-Tweaks",
+          "version": "1.21.11-2.30-fabric",
+          "download_link": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/i1duwnJl/MouseTweaks-fabric-mc1.21.11-2.30.jar"
+        },
+        {
+          "slug": "Sound-Physics-Remastered",
+          "version": "fabric-1.21.11-1.5.1",
+          "download_link": "https://cdn.modrinth.com/data/qyVF9oeo/versions/pfqxi9qs/sound-physics-remastered-fabric-1.21.11-1.5.1.jar"
+        },
+        {
+          "slug": "Visuality",
+          "version": "0.7.13+1.21.11",
+          "download_link": "https://cdn.modrinth.com/data/rI0hvYcd/versions/6vzUj4RD/visuality-0.7.13%2B1.21.11.jar"
+        },
+        {
+          "slug": "Falling-Leaves",
+          "version": "2.0.3+1.21.11",
+          "download_link": "https://cdn.modrinth.com/data/WhbRG4iK/versions/U7hPBr6x/fallingleaves-2.0.3%2B1.21.11.jar"
+        },
+        {
+          "slug": "Continuity",
+          "version": "3.0.1-beta.1+1.21.11",
+          "download_link": "https://cdn.modrinth.com/data/1IjD5062/versions/mX1iknM1/continuity-3.0.1-beta.1%2B1.21.11.jar"
+        },
+        {
+          "slug": "Controlling",
+          "version": "29.0.1",
+          "download_link": "https://cdn.modrinth.com/data/xv94TkTM/versions/A6W4m3vi/Controlling-fabric-1.21.11-29.0.1.jar"
+        },
+        {
+          "slug": "Cloth-Config",
+          "version": "21.11.153+fabric",
+          "download_link": "https://cdn.modrinth.com/data/9s6osm5g/versions/xuX40TN5/cloth-config-21.11.153-fabric.jar"
+        },
+        {
+          "slug": "Searchables",
+          "version": "1.0.4",
+          "download_link": "https://cdn.modrinth.com/data/fuuu3xnx/versions/8t7XWQgt/Searchables-fabric-1.21.11-1.0.4.jar"
+        }
+      ]
+    },
+    {
+      "name": "1.21.10",
+      "coreMods": [
+        {
+          "slug": "Vivecraft",
+          "version": "1.3.4.1",
+          "download_link": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/v6.0.1-1.21.10/Vivecraft.jar"
+        },
+        {
+          "slug": "Fabric-API",
+          "version": "0.138.4+1.21.10",
+          "download_link": "https://cdn.modrinth.com/data/P7dR8mSH/versions/tV4Gc0Zo/fabric-api-0.138.4%2B1.21.10.jar"
+        }
+      ],
+      "defaultMods": [
+        {
+          "slug": "Sodium",
+          "version": "mc1.21.10-0.7.3-fabric",
+          "download_link": "https://cdn.modrinth.com/data/AANobbMI/versions/sFfidWgd/sodium-fabric-0.7.3%2Bmc1.21.10.jar"
+        },
+        {
+          "slug": "Cloth-Config",
+          "version": "20.0.149+fabric",
+          "download_link": "https://cdn.modrinth.com/data/9s6osm5g/versions/qMxkrrmq/cloth-config-20.0.149-fabric.jar"
+        },
+        {
+          "slug": "Ferrite-Core",
+          "version": "8.1.0-fabric",
+          "download_link": "https://cdn.modrinth.com/data/uXXizFIs/versions/bPLllEgi/ferritecore-8.1.0-fabric.jar"
+        },
+        {
+          "slug": "MoreCulling",
+          "version": "1.5.0-beta2",
+          "download_link": "https://cdn.modrinth.com/data/51shyZVL/versions/nASRyMbu/moreculling-fabric-1.21.9-1.5.0-beta.2.jar"
+        },
+        {
+          "slug": "Lithium",
+          "version": "mc1.21.10-0.20.1-fabric",
+          "download_link": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/NsswKiwi/lithium-fabric-0.20.1%2Bmc1.21.10.jar"
+        },
+        {
+          "slug": "ImmediatelyFast",
+          "version": "1.13.5+1.21.10-fabric",
+          "download_link": "https://cdn.modrinth.com/data/5ZwdcRci/versions/ntac1Na0/ImmediatelyFast-Fabric-1.13.5%2B1.21.10.jar"
+        },
+        {
+          "slug": "Krypton",
+          "version": "0.2.10",
+          "download_link": "https://cdn.modrinth.com/data/fQEb0iXm/versions/O9LmWYR7/krypton-0.2.10.jar"
+        },
+        {
+          "slug": "Simple-Voice-Chat",
+          "version": "fabric-1.21.10-2.6.16",
+          "download_link": "https://cdn.modrinth.com/data/9eGKb6K1/versions/5iSBQbJr/voicechat-fabric-1.21.10-2.6.16.jar"
+        },
+        {
+          "slug": "BadOptimizations",
+          "version": "2.4.1",
+          "download_link": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/dOFYYhIv/BadOptimizations-2.4.1-1.21.10.jar"
+        },
+        {
+          "slug": "BetterBiomeBlend",
+          "version": "1.5.2",
+          "download_link": "https://cdn.modrinth.com/data/Xh8hkQmD/versions/HZlLCOct/betterbiomeblend-1.5.2.jar"
+        },
+        {
+          "slug": "EntityCulling",
+          "version": "1.10.1",
+          "download_link": "https://cdn.modrinth.com/data/NNAgCjsB/versions/v0AYUtT6/entityculling-fabric-1.10.1-mc1.21.10.jar"
+        },
+        {
+          "slug": "Mod-Menu",
+          "version": "16.0.1",
+          "download_link": "https://cdn.modrinth.com/data/mOgUt4GM/versions/pYbFlVtR/modmenu-16.0.1.jar"
+        },
+        {
+          "slug": "Sodium-Extra",
+          "version": "mc1.21.10-0.7.1+fabric",
+          "download_link": "https://cdn.modrinth.com/data/PtjYWJkn/versions/8CGTW5B3/sodium-extra-fabric-0.7.1%2Bmc1.21.10.jar"
+        },
+        {
+          "slug": "Reeses-Sodium-Options",
+          "version": "mc1.21.10-1.8.6+fabric",
+          "download_link": "https://cdn.modrinth.com/data/Bh37bMuy/versions/nUGhyPwZ/reeses-sodium-options-fabric-1.8.6%2Bmc1.21.10.jar"
+        },
+        {
+          "slug": "Dynamic-FPS",
+          "version": "3.11.6",
+          "download_link": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/UuDaIv5m/dynamic-fps-3.11.6%2Bminecraft-1.21.9-fabric.jar"
+        },
+        {
+          "slug": "Jade",
+          "version": "20.0.5+fabric",
+          "download_link": "https://cdn.modrinth.com/data/nvQzSEkH/versions/qC0qUqL5/Jade-1.21.9-Fabric-20.0.5.jar"
+        },
+        {
+          "slug": "AppleSkin",
+          "version": "3.0.7+mc1.21.9",
+          "download_link": "https://cdn.modrinth.com/data/EsAfCjCV/versions/8sbiz1lS/appleskin-fabric-mc1.21.9-3.0.7.jar"
+        },
+        {
+          "slug": "Xaeros-Minimap",
+          "version": "fabric-1.21.10-26.4.2",
+          "download_link": "https://cdn.modrinth.com/data/1bokaNcj/versions/mB3zUj6T/xaerominimap-fabric-1.21.10-26.4.2.jar"
+        },
+        {
+          "slug": "Xaeros-World-Map",
+          "version": "fabric-1.21.10-1.44.2",
+          "download_link": "https://cdn.modrinth.com/data/NcUtCpym/versions/dJSazz1g/xaeroworldmap-fabric-1.21.10-1.44.2.jar"
+        },
+        {
+          "slug": "Mouse-Tweaks",
+          "version": "1.21.9-2.29-fabric",
+          "download_link": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/ULOi34Uh/MouseTweaks-fabric-mc1.21.9-2.29.jar"
+        },
+        {
+          "slug": "Sound-Physics-Remastered",
+          "version": "fabric-1.21.10-1.5.1",
+          "download_link": "https://cdn.modrinth.com/data/qyVF9oeo/versions/pDo1ElL2/sound-physics-remastered-fabric-1.21.10-1.5.1.jar"
+        },
+        {
+          "slug": "Visuality",
+          "version": "0.7.11+1.21.9",
+          "download_link": "https://cdn.modrinth.com/data/rI0hvYcd/versions/Dn8vJ9j6/visuality-0.7.11%2B1.21.9.jar"
+        },
+        {
+          "slug": "Falling-Leaves",
+          "version": "2.0.2+1.21.9",
+          "download_link": "https://cdn.modrinth.com/data/WhbRG4iK/versions/otYjflTL/fallingleaves-2.0.2%2B1.21.9.jar"
+        },
+        {
+          "slug": "Continuity",
+          "version": "3.0.1-beta.2+1.21.10",
+          "download_link": "https://cdn.modrinth.com/data/1IjD5062/versions/7JbPpQnu/continuity-3.0.1-beta.2%2B1.21.10.jar"
+        },
+        {
+          "slug": "Controlling",
+          "version": "28.0.2",
+          "download_link": "https://cdn.modrinth.com/data/xv94TkTM/versions/FEy417jo/Controlling-fabric-1.21.10-28.0.2.jar"
+        },
+        {
+          "slug": "Searchables",
+          "version": "1.0.2",
+          "download_link": "https://cdn.modrinth.com/data/fuuu3xnx/versions/tV7Ai2Tq/Searchables-fabric-1.21.10-1.0.2.jar"
+        }
+      ]
+    },
+    {
+      "name": "1.21.8",
+      "coreMods": [
+        {
+          "slug": "Vivecraft",
+          "version": "1.3.4",
+          "download_link": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/1.21.8-1.2.5-OpenXR/vivecraft-1.21.8-1.3.4-fabric.jar"
+        },
+        {
+          "slug": "Fabric-API",
+          "version": "0.136.1+1.21.8",
+          "download_link": "https://cdn.modrinth.com/data/P7dR8mSH/versions/g58ofrov/fabric-api-0.136.1%2B1.21.8.jar"
+        }
+      ],
+      "defaultMods": [
+        {
+          "slug": "Sodium",
+          "version": "mc1.21.8-0.7.3-fabric",
+          "download_link": "https://cdn.modrinth.com/data/AANobbMI/versions/7pwil2dy/sodium-fabric-0.7.3%2Bmc1.21.8.jar"
+        },
+        {
+          "slug": "Cloth-Config",
+          "version": "19.0.147+fabric",
+          "download_link": "https://cdn.modrinth.com/data/9s6osm5g/versions/cz0b1j8R/cloth-config-19.0.147-fabric.jar"
+        },
+        {
+          "slug": "Ferrite-Core",
+          "version": "8.0.4-fabric",
+          "download_link": "https://cdn.modrinth.com/data/uXXizFIs/versions/LdlksamY/ferritecore-8.0.4-fabric.jar"
+        },
+        {
+          "slug": "MoreCulling",
+          "version": "1.4.0-beta.2",
+          "download_link": "https://cdn.modrinth.com/data/51shyZVL/versions/ivOsScf8/moreculling-fabric-1.21.8-1.4.0-beta.2.jar"
+        },
+        {
+          "slug": "Lithium",
+          "version": "mc1.21.8-0.18.1-fabric",
+          "download_link": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/qxIL7Kb8/lithium-fabric-0.18.1%2Bmc1.21.8.jar"
+        },
+        {
+          "slug": "ImmediatelyFast",
+          "version": "1.12.5+1.21.8-fabric",
+          "download_link": "https://cdn.modrinth.com/data/5ZwdcRci/versions/iNldtLH8/ImmediatelyFast-Fabric-1.12.5%2B1.21.8.jar"
+        },
+        {
+          "slug": "Krypton",
+          "version": "0.2.9",
+          "download_link": "https://cdn.modrinth.com/data/fQEb0iXm/versions/neW85eWt/krypton-0.2.9.jar"
+        },
+        {
+          "slug": "Simple-Voice-Chat",
+          "version": "fabric-1.21.8-2.6.16",
+          "download_link": "https://cdn.modrinth.com/data/9eGKb6K1/versions/dKweK4ZS/voicechat-fabric-1.21.8-2.6.16.jar"
+        },
+        {
+          "slug": "BadOptimizations",
+          "version": "2.4.1",
+          "download_link": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/9s4ZpGFq/BadOptimizations-2.4.1-1.21.6-21.8.jar"
+        },
+        {
+          "slug": "bbrb",
+          "version": "1.5.2",
+          "download_link": "https://cdn.modrinth.com/data/Xh8hkQmD/versions/HZlLCOct/betterbiomeblend-1.5.2.jar"
+        },
+        {
+          "slug": "EntityCulling",
+          "version": "1.10.1",
+          "download_link": "https://cdn.modrinth.com/data/NNAgCjsB/versions/XIx9BhPO/entityculling-fabric-1.10.1-mc1.21.8.jar"
+        },
+        {
+          "slug": "Mod-Menu",
+          "version": "15.0.2",
+          "download_link": "https://cdn.modrinth.com/data/mOgUt4GM/versions/ku5NivOP/modmenu-15.0.2.jar"
+        },
+        {
+          "slug": "Sodium-Extra",
+          "version": "mc1.21.8-0.7.0+fabric",
+          "download_link": "https://cdn.modrinth.com/data/PtjYWJkn/versions/Of25zuEG/sodium-extra-fabric-0.7.0%2Bmc1.21.8.jar"
+        },
+        {
+          "slug": "Reeses-Sodium-Options",
+          "version": "mc1.21.6-1.8.4+fabric",
+          "download_link": "https://cdn.modrinth.com/data/Bh37bMuy/versions/AgGRyydH/reeses-sodium-options-fabric-1.8.4%2Bmc1.21.6.jar"
+        },
+        {
+          "slug": "Dynamic-FPS",
+          "version": "3.11.4",
+          "download_link": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/OnRerL4D/dynamic-fps-3.11.4%2Bminecraft-1.21.6-fabric.jar"
+        },
+        {
+          "slug": "Jade",
+          "version": "19.3.2+fabric",
+          "download_link": "https://cdn.modrinth.com/data/nvQzSEkH/versions/o3aatc5Q/Jade-1.21.8-Fabric-19.3.2.jar"
+        },
+        {
+          "slug": "AppleSkin",
+          "version": "3.0.6+mc1.21.6",
+          "download_link": "https://cdn.modrinth.com/data/EsAfCjCV/versions/YAjCkZ29/appleskin-fabric-mc1.21.6-3.0.6.jar"
+        },
+        {
+          "slug": "Xaeros-Minimap",
+          "version": "fabric-1.21.8-26.4.2",
+          "download_link": "https://cdn.modrinth.com/data/1bokaNcj/versions/qcQIILFO/xaerominimap-fabric-1.21.8-26.4.2.jar"
+        },
+        {
+          "slug": "Xaeros-World-Map",
+          "version": "fabric-1.21.8-1.44.2",
+          "download_link": "https://cdn.modrinth.com/data/NcUtCpym/versions/16jeKzeM/xaeroworldmap-fabric-1.21.8-1.44.2.jar"
+        },
+        {
+          "slug": "Mouse-Tweaks",
+          "version": "1.21.6-2.28-fabric",
+          "download_link": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/K0YD3bG1/MouseTweaks-fabric-mc1.21.6-2.28.jar"
+        },
+        {
+          "slug": "Sound-Physics-Remastered",
+          "version": "fabric-1.21.8-1.4.15",
+          "download_link": "https://cdn.modrinth.com/data/qyVF9oeo/versions/V2V3ooIl/sound-physics-remastered-fabric-1.21.8-1.4.15.jar"
+        },
+        {
+          "slug": "Visuality",
+          "version": "0.7.10+1.21.5",
+          "download_link": "https://cdn.modrinth.com/data/rI0hvYcd/versions/W7vlELm0/visuality-0.7.10%2B1.21.5.jar"
+        },
+        {
+          "slug": "Falling-Leaves",
+          "version": "2.0.1+1.21.5",
+          "download_link": "https://cdn.modrinth.com/data/WhbRG4iK/versions/Fee5709g/fallingleaves-2.0.1%2B1.21.5.jar"
+        },
+        {
+          "slug": "Continuity",
+          "version": "3.0.1-beta.1+1.21.6",
+          "download_link": "https://cdn.modrinth.com/data/1IjD5062/versions/m0cvWhzT/continuity-3.0.1-beta.1%2B1.21.6.jar"
+        },
+        {
+          "slug": "Controlling",
+          "version": "26.0.3",
+          "download_link": "https://cdn.modrinth.com/data/xv94TkTM/versions/15AHrwi3/Controlling-fabric-1.21.8-26.0.3.jar"
+        },
+        {
+          "slug": "Searchables",
+          "version": "1.0.2",
+          "download_link": "https://cdn.modrinth.com/data/fuuu3xnx/versions/LLzPBiwT/Searchables-fabric-1.21.8-1.0.2.jar"
+        }
+      ]
+    },
+    {
+      "name": "1.21.5",
+      "coreMods": [
+        {
+          "slug": "Vivecraft",
+          "version": "1.3.4",
+          "download_link": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/1.21.5-1.2.5-OpenXR/vivecraft-1.21.5-1.3.4-fabric.jar"
+        },
+        {
+          "slug": "Fabric-API",
+          "version": "0.128.2+1.21.5",
+          "download_link": "https://cdn.modrinth.com/data/P7dR8mSH/versions/kKEGlsne/fabric-api-0.128.2%2B1.21.5.jar"
+        }
+      ],
+      "defaultMods": [
+        {
+          "slug": "Sodium",
+          "version": "mc1.21.5-0.6.13-fabric",
+          "download_link": "https://cdn.modrinth.com/data/AANobbMI/versions/DA250htH/sodium-fabric-0.6.13%2Bmc1.21.5.jar"
+        },
+        {
+          "slug": "Cloth-Config",
+          "version": "18.0.145+fabric",
+          "download_link": "https://cdn.modrinth.com/data/9s6osm5g/versions/qA00xo1O/cloth-config-18.0.145-fabric.jar"
+        },
+        {
+          "slug": "Ferrite-Core",
+          "version": "8.0.4-fabric",
+          "download_link": "https://cdn.modrinth.com/data/uXXizFIs/versions/LdlksamY/ferritecore-8.0.4-fabric.jar"
+        },
+        {
+          "slug": "MoreCulling",
+          "version": "1.3.1",
+          "download_link": "https://cdn.modrinth.com/data/51shyZVL/versions/MDkI6Huh/moreculling-fabric-1.21.5-1.3.1.jar"
+        },
+        {
+          "slug": "Lithium",
+          "version": "mc1.21.5-0.16.3-fabric",
+          "download_link": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/xcELvp6R/lithium-fabric-0.16.3%2Bmc1.21.5.jar"
+        },
+        {
+          "slug": "ImmediatelyFast",
+          "version": "1.9.7+1.21.5-fabric",
+          "download_link": "https://cdn.modrinth.com/data/5ZwdcRci/versions/AJh4ziDx/ImmediatelyFast-Fabric-1.9.7%2B1.21.5.jar"
+        },
+        {
+          "slug": "Krypton",
+          "version": "0.2.9",
+          "download_link": "https://cdn.modrinth.com/data/fQEb0iXm/versions/neW85eWt/krypton-0.2.9.jar"
+        },
+        {
+          "slug": "Simple-Voice-Chat",
+          "version": "fabric-1.21.5-2.6.16",
+          "download_link": "https://cdn.modrinth.com/data/9eGKb6K1/versions/m0wvwuDR/voicechat-fabric-1.21.5-2.6.16.jar"
+        },
+        {
+          "slug": "BadOptimizations",
+          "version": "2.4.1",
+          "download_link": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/KsC2V6FQ/BadOptimizations-2.4.1-1.21.2-21.5.jar"
+        },
+        {
+          "slug": "bbrb",
+          "version": "1.5.2",
+          "download_link": "https://cdn.modrinth.com/data/Xh8hkQmD/versions/HZlLCOct/betterbiomeblend-1.5.2.jar"
+        },
+        {
+          "slug": "EntityCulling",
+          "version": "1.10.1",
+          "download_link": "https://cdn.modrinth.com/data/NNAgCjsB/versions/nffrwzJs/entityculling-fabric-1.10.1-mc1.21.5.jar"
+        },
+        {
+          "slug": "Mod-Menu",
+          "version": "14.0.2",
+          "download_link": "https://cdn.modrinth.com/data/mOgUt4GM/versions/2ZvBR7XI/modmenu-14.0.2.jar"
+        },
+        {
+          "slug": "Sodium-Extra",
+          "version": "mc1.21.5-0.6.3+fabric",
+          "download_link": "https://cdn.modrinth.com/data/PtjYWJkn/versions/E5w6eZNE/sodium-extra-fabric-0.6.3%2Bmc1.21.5.jar"
+        },
+        {
+          "slug": "Reeses-Sodium-Options",
+          "version": "mc1.21.4-1.8.3+fabric",
+          "download_link": "https://cdn.modrinth.com/data/Bh37bMuy/versions/KoUrx3jJ/reeses-sodium-options-fabric-1.8.3%2Bmc1.21.4.jar"
+        },
+        {
+          "slug": "Dynamic-FPS",
+          "version": "3.11.4",
+          "download_link": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/9io2uHZG/dynamic-fps-3.11.4%2Bminecraft-1.21.5-fabric.jar"
+        },
+        {
+          "slug": "Jade",
+          "version": "18.2.0+fabric",
+          "download_link": "https://cdn.modrinth.com/data/nvQzSEkH/versions/VNSIKHbV/Jade-1.21.5-Fabric-18.2.0.jar"
+        },
+        {
+          "slug": "AppleSkin",
+          "version": "3.0.6+mc1.21.5",
+          "download_link": "https://cdn.modrinth.com/data/EsAfCjCV/versions/VfjnbBAT/appleskin-fabric-mc1.21.5-3.0.6.jar"
+        },
+        {
+          "slug": "Xaeros-Minimap",
+          "version": "fabric-1.21.5-26.4.2",
+          "download_link": "https://cdn.modrinth.com/data/1bokaNcj/versions/rnFJt6gZ/xaerominimap-fabric-1.21.5-26.4.2.jar"
+        },
+        {
+          "slug": "Xaeros-World-Map",
+          "version": "fabric-1.21.5-1.44.2",
+          "download_link": "https://cdn.modrinth.com/data/NcUtCpym/versions/EiwSu1fH/xaeroworldmap-fabric-1.21.5-1.44.2.jar"
+        },
+        {
+          "slug": "Mouse-Tweaks",
+          "version": "1.21.3-2.27-fabric",
+          "download_link": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/m8rwZENW/MouseTweaks-fabric-mc1.21.3-2.27.jar"
+        },
+        {
+          "slug": "Sound-Physics-Remastered",
+          "version": "fabric-1.21.5-1.4.10",
+          "download_link": "https://cdn.modrinth.com/data/qyVF9oeo/versions/2EyHcj8z/sound-physics-remastered-fabric-1.21.5-1.4.10.jar"
+        },
+        {
+          "slug": "Visuality",
+          "version": "0.7.10+1.21.5",
+          "download_link": "https://cdn.modrinth.com/data/rI0hvYcd/versions/W7vlELm0/visuality-0.7.10%2B1.21.5.jar"
+        },
+        {
+          "slug": "Falling-Leaves",
+          "version": "2.0.1+1.21.5",
+          "download_link": "https://cdn.modrinth.com/data/WhbRG4iK/versions/Fee5709g/fallingleaves-2.0.1%2B1.21.5.jar"
+        },
+        {
+          "slug": "Continuity",
+          "version": "3.0.1-test.4+1.21.5",
+          "download_link": "https://cdn.modrinth.com/data/1IjD5062/versions/kravz06U/continuity-3.0.1-test.4%2B1.21.5.jar"
+        },
+        {
+          "slug": "Controlling",
+          "version": "23.0.2",
+          "download_link": "https://cdn.modrinth.com/data/xv94TkTM/versions/3qTTC7U1/Controlling-fabric-1.21.5-23.0.2.jar"
+        },
+        {
+          "slug": "Searchables",
+          "version": "1.0.3",
+          "download_link": "https://cdn.modrinth.com/data/fuuu3xnx/versions/Z4JnRLbU/Searchables-fabric-1.21.5-1.0.3.jar"
+        }
+      ]
+    },
+    {
+      "name": "1.21.4",
+      "coreMods": [
+        {
+          "slug": "Vivecraft",
+          "version": "1.2.5",
+          "download_link": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/1.21.4-1.2.1-openxr/vivecraft-1.21.4-1.2.5-fabric.jar"
+        },
+        {
+          "slug": "Fabric-API",
+          "version": "0.119.4+1.21.4",
+          "download_link": "https://cdn.modrinth.com/data/P7dR8mSH/versions/p96k10UR/fabric-api-0.119.4%2B1.21.4.jar"
+        }
+      ],
+      "defaultMods": [
+        {
+          "slug": "Sodium",
+          "version": "mc1.21.4-0.6.13-fabric",
+          "download_link": "https://cdn.modrinth.com/data/AANobbMI/versions/c3YkZvne/sodium-fabric-0.6.13%2Bmc1.21.4.jar"
+        },
+        {
+          "slug": "Cloth-Config",
+          "version": "17.0.144+fabric",
+          "download_link": "https://cdn.modrinth.com/data/9s6osm5g/versions/TJ6o2sr4/cloth-config-17.0.144-fabric.jar"
+        },
+        {
+          "slug": "Ferrite-Core",
+          "version": "7.1.3-fabric",
+          "download_link": "https://cdn.modrinth.com/data/uXXizFIs/versions/7KqeXPRS/ferritecore-7.1.3-fabric.jar"
+        },
+        {
+          "slug": "ModernFix",
+          "version": "5.20.3+mc1.21.4",
+          "download_link": "https://cdn.modrinth.com/data/nmDcB62a/versions/ZGxQddYr/modernfix-fabric-5.20.3%2Bmc1.21.4.jar"
+        },
+        {
+          "slug": "MoreCulling",
+          "version": "1.2.10",
+          "download_link": "https://cdn.modrinth.com/data/51shyZVL/versions/gWgOJqk8/moreculling-fabric-1.21.4-1.2.10.jar"
+        },
+        {
+          "slug": "Lithium",
+          "version": "mc1.21.4-0.15.3-fabric",
+          "download_link": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/u8pHPXJl/lithium-fabric-0.15.3%2Bmc1.21.4.jar"
+        },
+        {
+          "slug": "ImmediatelyFast",
+          "version": "1.8.6+1.21.4-fabric",
+          "download_link": "https://cdn.modrinth.com/data/5ZwdcRci/versions/CFJfGS8F/ImmediatelyFast-Fabric-1.8.6%2B1.21.4.jar"
+        },
+        {
+          "slug": "Krypton",
+          "version": "0.2.8",
+          "download_link": "https://cdn.modrinth.com/data/fQEb0iXm/versions/Acz3ttTp/krypton-0.2.8.jar"
+        },
+        {
+          "slug": "Simple-Voice-Chat",
+          "version": "fabric-1.21.4-2.6.16",
+          "download_link": "https://cdn.modrinth.com/data/9eGKb6K1/versions/o8M5ZkhK/voicechat-fabric-1.21.4-2.6.16.jar"
+        },
+        {
+          "slug": "BadOptimizations",
+          "version": "2.4.1",
+          "download_link": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/KsC2V6FQ/BadOptimizations-2.4.1-1.21.2-21.5.jar"
+        },
+        {
+          "slug": "bbrb",
+          "version": "1.5.2",
+          "download_link": "https://cdn.modrinth.com/data/Xh8hkQmD/versions/HZlLCOct/betterbiomeblend-1.5.2.jar"
+        },
+        {
+          "slug": "EntityCulling",
+          "version": "1.10.1",
+          "download_link": "https://cdn.modrinth.com/data/NNAgCjsB/versions/4eZGoaql/entityculling-fabric-1.10.1-mc1.21.4.jar"
+        },
+        {
+          "slug": "Mod-Menu",
+          "version": "13.0.4",
+          "download_link": "https://cdn.modrinth.com/data/mOgUt4GM/versions/qEKKsTqd/modmenu-13.0.4.jar"
+        },
+        {
+          "slug": "Sodium-Extra",
+          "version": "mc1.21.4-0.6.1+fabric",
+          "download_link": "https://cdn.modrinth.com/data/PtjYWJkn/versions/f4TfteNb/sodium-extra-fabric-0.6.1%2Bmc1.21.4.jar"
+        },
+        {
+          "slug": "Reeses-Sodium-Options",
+          "version": "mc1.21.4-1.8.3+fabric",
+          "download_link": "https://cdn.modrinth.com/data/Bh37bMuy/versions/KoUrx3jJ/reeses-sodium-options-fabric-1.8.3%2Bmc1.21.4.jar"
+        },
+        {
+          "slug": "Dynamic-FPS",
+          "version": "3.11.8",
+          "download_link": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/wMNsaKHd/dynamic-fps-3.11.8%2Bminecraft-1.21.2-fabric.jar"
+        },
+        {
+          "slug": "Jade",
+          "version": "17.2.2+fabric",
+          "download_link": "https://cdn.modrinth.com/data/nvQzSEkH/versions/sSHUBFoq/Jade-1.21.4-Fabric-17.2.2.jar"
+        },
+        {
+          "slug": "AppleSkin",
+          "version": "3.0.6+mc1.21.3",
+          "download_link": "https://cdn.modrinth.com/data/EsAfCjCV/versions/cHQjeYVS/appleskin-fabric-mc1.21.3-3.0.6.jar"
+        },
+        {
+          "slug": "Xaeros-Minimap",
+          "version": "fabric-1.21.4-26.4.2",
+          "download_link": "https://cdn.modrinth.com/data/1bokaNcj/versions/HdVzouMD/xaerominimap-fabric-1.21.4-26.4.2.jar"
+        },
+        {
+          "slug": "Xaeros-World-Map",
+          "version": "fabric-1.21.4-1.44.2",
+          "download_link": "https://cdn.modrinth.com/data/NcUtCpym/versions/dP0Nv0XF/xaeroworldmap-fabric-1.21.4-1.44.2.jar"
+        },
+        {
+          "slug": "Mouse-Tweaks",
+          "version": "1.21.3-2.27-fabric",
+          "download_link": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/m8rwZENW/MouseTweaks-fabric-mc1.21.3-2.27.jar"
+        },
+        {
+          "slug": "Sound-Physics-Remastered",
+          "version": "fabric-1.21.4-1.4.10",
+          "download_link": "https://cdn.modrinth.com/data/qyVF9oeo/versions/NspcVzoa/sound-physics-remastered-fabric-1.21.4-1.4.10.jar"
+        },
+        {
+          "slug": "Visuality",
+          "version": "0.7.9+1.21.4",
+          "download_link": "https://cdn.modrinth.com/data/rI0hvYcd/versions/76p4pDXc/visuality-0.7.9%2B1.21.4.jar"
+        },
+        {
+          "slug": "Falling-Leaves",
+          "version": "1.17.0+1.21.4",
+          "download_link": "https://cdn.modrinth.com/data/WhbRG4iK/versions/TfbakxnW/fallingleaves-1.17.0%2B1.21.4.jar"
+        },
+        {
+          "slug": "Continuity",
+          "version": "3.0.0+1.21.4",
+          "download_link": "https://cdn.modrinth.com/data/1IjD5062/versions/esC1Vejm/continuity-3.0.0%2B1.21.4.jar"
+        },
+        {
+          "slug": "Controlling",
+          "version": "22.0.5",
+          "download_link": "https://cdn.modrinth.com/data/xv94TkTM/versions/sLtmudOk/Controlling-fabric-1.21.4-22.0.5.jar"
+        },
+        {
+          "slug": "Searchables",
+          "version": "1.0.5",
+          "download_link": "https://cdn.modrinth.com/data/fuuu3xnx/versions/7QUINkOj/Searchables-fabric-1.21.4-1.0.5.jar"
+        }
+      ]
+    },
+    {
+      "name": "1.21.1",
+      "coreMods": [
+        {
+          "slug": "Vivecraft",
+          "version": "1.2.5",
+          "download_link": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/1.21.1-1.2.1-openxr/vivecraft-1.21.1-1.2.5-fabric.jar"
+        },
+        {
+          "slug": "Fabric-API",
+          "version": "0.116.11+1.21.1",
+          "download_link": "https://cdn.modrinth.com/data/P7dR8mSH/versions/IpaMcBLh/fabric-api-0.116.11%2B1.21.1.jar"
+        }
+      ],
+      "defaultMods": [
+        {
+          "slug": "Sodium",
+          "version": "mc1.21.1-0.8.12-fabric",
+          "download_link": "https://cdn.modrinth.com/data/AANobbMI/versions/KIRFiWG4/sodium-fabric-0.8.12%2Bmc1.21.1.jar"
+        },
+        {
+          "slug": "ModernFix",
+          "version": "5.24.2+mc1.21.1",
+          "download_link": "https://github.com/embeddedt/ModernFix/releases/download/5.24.0%2B1.21.1/modernfix-fabric-5.24.0+mc1.21.1.jar"
+        },
+        {
+          "slug": "Noisium",
+          "version": "2.3.0+mc1.21-1.21.1",
+          "download_link": "https://cdn.modrinth.com/data/KuNKN7d2/versions/4sGQgiu2/noisium-fabric-2.3.0%2Bmc1.21-1.21.1.jar"
+        },
+        {
+          "slug": "Lithium",
+          "version": "mc1.21.1-0.15.3-fabric",
+          "download_link": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/XQJtuOTA/lithium-fabric-0.15.3%2Bmc1.21.1.jar"
+        },
+        {
+          "slug": "MoreCulling",
+          "version": "1.0.7",
+          "download_link": "https://cdn.modrinth.com/data/51shyZVL/versions/y4J2jK6V/moreculling-fabric-1.21.1-1.0.7.jar"
+        },
+        {
+          "slug": "Simple-Voice-Chat",
+          "version": "fabric-1.21.1-2.6.16",
+          "download_link": "https://cdn.modrinth.com/data/9eGKb6K1/versions/x8XxZ0Cg/voicechat-fabric-1.21.1-2.6.16.jar"
+        },
+        {
+          "slug": "Cloth-Config",
+          "version": "15.0.140+fabric",
+          "download_link": "https://cdn.modrinth.com/data/9s6osm5g/versions/HpMb5wGb/cloth-config-15.0.140-fabric.jar"
+        },
+        {
+          "slug": "BadOptimizations",
+          "version": "2.4.1",
+          "download_link": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/S2qthD5S/BadOptimizations-2.4.1-1.21.1.jar"
+        },
+        {
+          "slug": "Ferrite-Core",
+          "version": "7.0.3-fabric",
+          "download_link": "https://cdn.modrinth.com/data/uXXizFIs/versions/sOzRw3CG/ferritecore-7.0.3-fabric.jar"
+        },
+        {
+          "slug": "ImmediatelyFast",
+          "version": "1.6.10+1.21.1-fabric",
+          "download_link": "https://cdn.modrinth.com/data/5ZwdcRci/versions/yHztKxR5/ImmediatelyFast-Fabric-1.6.10%2B1.21.1.jar"
+        },
+        {
+          "slug": "bbrb",
+          "version": "1.5.2",
+          "download_link": "https://cdn.modrinth.com/data/Xh8hkQmD/versions/HZlLCOct/betterbiomeblend-1.5.2.jar"
+        },
+        {
+          "slug": "EntityCulling",
+          "version": "1.10.1",
+          "download_link": "https://cdn.modrinth.com/data/NNAgCjsB/versions/umue6GAJ/entityculling-fabric-1.10.1-mc1.21.1.jar"
+        },
+        {
+          "slug": "Mod-Menu",
+          "version": "11.0.4",
+          "download_link": "https://cdn.modrinth.com/data/mOgUt4GM/versions/v6Xx3fbU/modmenu-11.0.4.jar"
+        },
+        {
+          "slug": "Sodium-Extra",
+          "version": "mc1.21.1-0.9.3+fabric",
+          "download_link": "https://cdn.modrinth.com/data/PtjYWJkn/versions/M9kVcb0e/sodium-extra-fabric-0.9.3%2Bmc1.21.1.jar"
+        },
+        {
+          "slug": "Reeses-Sodium-Options",
+          "version": "mc1.21.1-2.2.3+fabric",
+          "download_link": "https://cdn.modrinth.com/data/Bh37bMuy/versions/jDOK2MQs/reeses-sodium-options-fabric-2.2.3%2Bmc1.21.1.jar"
+        },
+        {
+          "slug": "Indium",
+          "version": "1.0.35+mc1.21",
+          "download_link": "https://cdn.modrinth.com/data/Orvt0mRa/versions/Z8VpxxGh/indium-1.0.35%2Bmc1.21.jar"
+        },
+        {
+          "slug": "Dynamic-FPS",
+          "version": "3.11.4",
+          "download_link": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/GBH14HiF/dynamic-fps-3.11.4%2Bminecraft-1.21.0-fabric.jar"
+        },
+        {
+          "slug": "Jade",
+          "version": "15.10.6+fabric",
+          "download_link": "https://cdn.modrinth.com/data/nvQzSEkH/versions/adpNvTZS/Jade-1.21.1-Fabric-15.10.6.jar"
+        },
+        {
+          "slug": "AppleSkin",
+          "version": "3.0.6+mc1.21",
+          "download_link": "https://cdn.modrinth.com/data/EsAfCjCV/versions/b5ZiCjAr/appleskin-fabric-mc1.21-3.0.6.jar"
+        },
+        {
+          "slug": "Xaeros-Minimap",
+          "version": "fabric-1.21.1-26.4.2",
+          "download_link": "https://cdn.modrinth.com/data/1bokaNcj/versions/Tx54V6kI/xaerominimap-fabric-1.21.1-26.4.2.jar"
+        },
+        {
+          "slug": "Xaeros-World-Map",
+          "version": "fabric-1.21.1-1.44.2",
+          "download_link": "https://cdn.modrinth.com/data/NcUtCpym/versions/L2nO7ZYD/xaeroworldmap-fabric-1.21.1-1.44.2.jar"
+        },
+        {
+          "slug": "Mouse-Tweaks",
+          "version": "1.21-2.26-fabric",
+          "download_link": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/ylmBQ38A/MouseTweaks-fabric-mc1.21-2.26.jar"
+        },
+        {
+          "slug": "Sound-Physics-Remastered",
+          "version": "fabric-1.21.1-1.4.10",
+          "download_link": "https://cdn.modrinth.com/data/qyVF9oeo/versions/m3KTcqdE/sound-physics-remastered-fabric-1.21.1-1.4.10.jar"
+        },
+        {
+          "slug": "Visuality",
+          "version": "0.7.7+1.21",
+          "download_link": "https://cdn.modrinth.com/data/rI0hvYcd/versions/dhKbgdIb/visuality-0.7.7%2B1.21.jar"
+        },
+        {
+          "slug": "Falling-Leaves",
+          "version": "1.17.1+1.21.1",
+          "download_link": "https://cdn.modrinth.com/data/WhbRG4iK/versions/Y0zS16Bk/fallingleaves-1.17.1%2B1.21.1.jar"
+        },
+        {
+          "slug": "Continuity",
+          "version": "3.0.0+1.21",
+          "download_link": "https://cdn.modrinth.com/data/1IjD5062/versions/kSPJ4hQv/continuity-3.0.0%2B1.21.jar"
+        },
+        {
+          "slug": "Controlling",
+          "version": "19.0.5",
+          "download_link": "https://cdn.modrinth.com/data/xv94TkTM/versions/hGJDoW2W/Controlling-fabric-1.21.1-19.0.5.jar"
+        },
+        {
+          "slug": "Searchables",
+          "version": "1.0.2",
+          "download_link": "https://cdn.modrinth.com/data/fuuu3xnx/versions/tRdr8Bg3/Searchables-fabric-1.21.1-1.0.2.jar"
+        }
+      ]
+    },
+    {
+      "name": "1.20.6",
+      "coreMods": [
+        {
+          "slug": "Vivecraft",
+          "version": "1.2.5",
+          "download_link": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/1.20.6-1.2.1-openxr/vivecraft-1.20.6-1.2.5-fabric.jar"
+        },
+        {
+          "slug": "Fabric-API",
+          "version": "0.108.8",
+          "download_link": "https://github.com/FabricMC/fabric/releases/download/0.100.8%2B1.20.6/fabric-api-0.100.8+1.20.6.jar"
+        }
+      ],
+      "defaultMods": [
+        {
+          "slug": "Sodium",
+          "version": "mc1.20.6-0.5.11",
+          "download_link": "https://cdn.modrinth.com/data/AANobbMI/versions/OwLQelEI/sodium-fabric-0.5.11%2Bmc1.20.6.jar"
+        },
+        {
+          "slug": "ModernFix",
+          "version": "5.18.0+mc1.20.6",
+          "download_link": "https://cdn.modrinth.com/data/nmDcB62a/versions/dUdr6D7I/modernfix-fabric-5.18.0%2Bmc1.20.6.jar"
+        },
+        {
+          "slug": "Noisium",
+          "version": "2.3.0+mc1.20.5-1.20.6",
+          "download_link": "https://cdn.modrinth.com/data/KuNKN7d2/versions/5LXPGdF1/noisium-fabric-2.3.0%2Bmc1.20.5-1.20.6.jar"
+        },
+        {
+          "slug": "Lithium",
+          "version": "mc1.20.6-0.12.5",
+          "download_link": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/5a3sPIH2/lithium-fabric-mc1.20.6-0.12.5.jar"
+        },
+        {
+          "slug": "MoreCulling",
+          "version": "0.25.0",
+          "download_link": "https://cdn.modrinth.com/data/51shyZVL/versions/yduz8IZo/moreculling-1.20.5-0.25.0.jar"
+        },
+        {
+          "slug": "Cloth-Config",
+          "version": "14.0.139+fabric",
+          "download_link": "https://cdn.modrinth.com/data/9s6osm5g/versions/g0uTATyM/cloth-config-14.0.139-fabric.jar"
+        },
+        {
+          "slug": "Simple-Voice-Chat",
+          "version": "fabric-1.20.6-2.5.22",
+          "download_link": "https://cdn.modrinth.com/data/9eGKb6K1/versions/FGDBZ2bv/voicechat-fabric-1.20.6-2.5.22.jar"
+        },
+        {
+          "slug": "EntityCulling",
+          "version": "1.10.1",
+          "download_link": "https://cdn.modrinth.com/data/NNAgCjsB/versions/kmoVif7d/entityculling-fabric-1.10.1-mc1.20.6.jar"
+        },
+        {
+          "slug": "Mod-Menu",
+          "version": "10.0.0",
+          "download_link": "https://cdn.modrinth.com/data/mOgUt4GM/versions/HLa8flfl/modmenu-10.0.0.jar"
+        },
+        {
+          "slug": "Sodium-Extra",
+          "version": "mc1.20.6-0.5.6",
+          "download_link": "https://cdn.modrinth.com/data/PtjYWJkn/versions/6ethXWmk/sodium-extra-0.5.6%2Bmc1.20.6.jar"
+        },
+        {
+          "slug": "Reeses-Sodium-Options",
+          "version": "mc1.20.6-1.7.3",
+          "download_link": "https://cdn.modrinth.com/data/Bh37bMuy/versions/eVQOh2ku/reeses_sodium_options-1.7.3%2Bmc1.20.6.jar"
+        },
+        {
+          "slug": "Indium",
+          "version": "1.0.36+mc1.20.1",
+          "download_link": "https://cdn.modrinth.com/data/Orvt0mRa/versions/nQHYSjxO/indium-1.0.36%2Bmc1.20.1.jar"
+        },
+        {
+          "slug": "Dynamic-FPS",
+          "version": "3.11.4",
+          "download_link": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/okcmUWSC/dynamic-fps-3.11.4%2Bminecraft-1.20.5-fabric.jar"
+        },
+        {
+          "slug": "Jade",
+          "version": "14.2.4+fabric",
+          "download_link": "https://cdn.modrinth.com/data/nvQzSEkH/versions/H9wg0p1c/Jade-1.20.6-Fabric-14.2.4.jar"
+        },
+        {
+          "slug": "AppleSkin",
+          "version": "3.0.5+mc1.20.5",
+          "download_link": "https://cdn.modrinth.com/data/EsAfCjCV/versions/DdBhbE4O/appleskin-fabric-mc1.20.5-3.0.5.jar"
+        },
+        {
+          "slug": "Xaeros-Minimap",
+          "version": "25.2.10_Fabric_1.20.6",
+          "download_link": "https://cdn.modrinth.com/data/1bokaNcj/versions/OQrZzH2e/Xaeros_Minimap_25.2.10_Fabric_1.20.6.jar"
+        },
+        {
+          "slug": "Xaeros-World-Map",
+          "version": "1.39.12_Fabric_1.20.6",
+          "download_link": "https://cdn.modrinth.com/data/NcUtCpym/versions/EmIpPLsW/XaerosWorldMap_1.39.12_Fabric_1.20.6.jar"
+        },
+        {
+          "slug": "Mouse-Tweaks",
+          "version": "1.20.6-2.26-fabric",
+          "download_link": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/nWbxhour/MouseTweaks-fabric-mc1.20.6-2.26.jar"
+        },
+        {
+          "slug": "Sound-Physics-Remastered",
+          "version": "fabric-1.20.6-1.4.5",
+          "download_link": "https://cdn.modrinth.com/data/qyVF9oeo/versions/s5PSGIl7/sound-physics-remastered-fabric-1.20.6-1.4.5.jar"
+        },
+        {
+          "slug": "Visuality",
+          "version": "0.7.4+1.20.5",
+          "download_link": "https://cdn.modrinth.com/data/rI0hvYcd/versions/MmBz7L5w/visuality-0.7.4%2B1.20.5.jar"
+        },
+        {
+          "slug": "Falling-Leaves",
+          "version": "1.15.9+1.20.5",
+          "download_link": "https://cdn.modrinth.com/data/WhbRG4iK/versions/5wXruaFu/fallingleaves-1.15.9%2B1.20.5.jar"
+        },
+        {
+          "slug": "Continuity",
+          "version": "3.0.0+1.20.5",
+          "download_link": "https://cdn.modrinth.com/data/1IjD5062/versions/RXCRb59j/continuity-3.0.0%2B1.20.5.jar"
+        },
+        {
+          "slug": "Controlling",
+          "version": "17.0.1",
+          "download_link": "https://cdn.modrinth.com/data/xv94TkTM/versions/Nnw4hU10/Controlling-fabric-1.20.6-17.0.1.jar"
+        },
+        {
+          "slug": "Searchables",
+          "version": "1.0.1",
+          "download_link": "https://cdn.modrinth.com/data/fuuu3xnx/versions/8O5zvtt2/Searchables-fabric-1.20.6-1.0.1.jar"
+        }
+      ]
+    },
+    {
+      "name": "1.20.4",
+      "coreMods": [
+        {
+          "slug": "Vivecraft",
+          "version": "1.2.5",
+          "download_link": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/1.20.4-1.2.1-openxr/vivecraft-1.20.4-1.2.5-fabric.jar"
+        },
+        {
+          "slug": "Fabric-API",
+          "version": "0.97.3+1.20.4",
+          "download_link": "https://cdn.modrinth.com/data/P7dR8mSH/versions/BPX6fK06/fabric-api-0.97.3%2B1.20.4.jar"
+        }
+      ],
+      "defaultMods": [
+        {
+          "slug": "Sodium",
+          "version": "mc1.20.4-0.5.8",
+          "download_link": "https://cdn.modrinth.com/data/AANobbMI/versions/4GyXKCLd/sodium-fabric-0.5.8%2Bmc1.20.4.jar"
+        },
+        {
+          "slug": "Cloth-Config",
+          "version": "13.0.138+fabric",
+          "download_link": "https://cdn.modrinth.com/data/9s6osm5g/versions/2deYQULk/cloth-config-13.0.138-fabric.jar"
+        },
+        {
+          "slug": "Fabric-Language-Kotlin",
+          "version": "1.13.11+kotlin.2.3.21",
+          "download_link": "https://cdn.modrinth.com/data/Ha28R6CL/versions/2i87JpYj/fabric-language-kotlin-1.13.11%2Bkotlin.2.3.21.jar"
+        },
+        {
+          "slug": "ImmediatelyFast",
+          "version": "1.5.4+1.20.4-fabric",
+          "download_link": "https://cdn.modrinth.com/data/5ZwdcRci/versions/Us8JqrP9/ImmediatelyFast-Fabric-1.5.4%2B1.20.4.jar"
+        },
+        {
+          "slug": "Simple-Voice-Chat",
+          "version": "fabric-1.20.4-2.5.22",
+          "download_link": "https://cdn.modrinth.com/data/9eGKb6K1/versions/VRNP2Gm6/voicechat-fabric-1.20.4-2.5.22.jar"
+        },
+        {
+          "slug": "ModernFix",
+          "version": "5.17.0+mc1.20.4",
+          "download_link": "https://cdn.modrinth.com/data/nmDcB62a/versions/CV2Vtn5m/modernfix-fabric-5.17.0%2Bmc1.20.4.jar"
+        },
+        {
+          "slug": "Noisium",
+          "version": "2.3.0+mc1.20.2-1.20.4",
+          "download_link": "https://cdn.modrinth.com/data/KuNKN7d2/versions/RmNpWBtf/noisium-fabric-2.3.0%2Bmc1.20.2-1.20.4.jar"
+        },
+        {
+          "slug": "Lithium",
+          "version": "mc1.20.4-0.12.1",
+          "download_link": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/nMhjKWVE/lithium-fabric-mc1.20.4-0.12.1.jar"
+        },
+        {
+          "slug": "EntityCulling",
+          "version": "1.10.1",
+          "download_link": "https://cdn.modrinth.com/data/NNAgCjsB/versions/BMyAHFy2/entityculling-fabric-1.10.1-mc1.20.4.jar"
+        },
+        {
+          "slug": "Ferrite-Core",
+          "version": "6.0.3-fabric",
+          "download_link": "https://cdn.modrinth.com/data/uXXizFIs/versions/pguEMpy9/ferritecore-6.0.3-fabric.jar"
+        },
+        {
+          "slug": "Krypton",
+          "version": "0.2.6",
+          "download_link": "https://cdn.modrinth.com/data/fQEb0iXm/versions/bRcuOnao/krypton-0.2.6.jar"
+        },
+        {
+          "slug": "Mod-Menu",
+          "version": "9.2.0",
+          "download_link": "https://cdn.modrinth.com/data/mOgUt4GM/versions/FawTQg29/modmenu-9.2.0.jar"
+        },
+        {
+          "slug": "Sodium-Extra",
+          "version": "mc1.20.4-0.5.4",
+          "download_link": "https://cdn.modrinth.com/data/PtjYWJkn/versions/M0ndiav7/sodium-extra-0.5.4%2Bmc1.20.4-build.116.jar"
+        },
+        {
+          "slug": "Reeses-Sodium-Options",
+          "version": "mc1.20.4-1.7.2",
+          "download_link": "https://cdn.modrinth.com/data/Bh37bMuy/versions/fkLiGoHs/reeses_sodium_options-1.7.2%2Bmc1.20.4-build.102.jar"
+        },
+        {
+          "slug": "Indium",
+          "version": "1.0.31+mc1.20.4",
+          "download_link": "https://cdn.modrinth.com/data/Orvt0mRa/versions/VlLxDisa/indium-1.0.31%2Bmc1.20.4.jar"
+        },
+        {
+          "slug": "Dynamic-FPS",
+          "version": "3.11.4",
+          "download_link": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/TBg9M5dN/dynamic-fps-3.11.4%2Bminecraft-1.20.2-fabric.jar"
+        },
+        {
+          "slug": "Jade",
+          "version": "13.3.1",
+          "download_link": "https://cdn.modrinth.com/data/nvQzSEkH/versions/fNHCa6bl/Jade-1.20.4-fabric-13.3.1.jar"
+        },
+        {
+          "slug": "AppleSkin",
+          "version": "2.5.1+mc1.20.3",
+          "download_link": "https://cdn.modrinth.com/data/EsAfCjCV/versions/pmFyu3Sz/appleskin-fabric-mc1.20.3-2.5.1.jar"
+        },
+        {
+          "slug": "Xaeros-Minimap",
+          "version": "fabric-1.20.4-26.4.2",
+          "download_link": "https://cdn.modrinth.com/data/1bokaNcj/versions/Ut88hbEQ/xaerominimap-fabric-1.20.4-26.4.2.jar"
+        },
+        {
+          "slug": "Xaeros-World-Map",
+          "version": "fabric-1.20.4-1.44.2",
+          "download_link": "https://cdn.modrinth.com/data/NcUtCpym/versions/MnQh6YIz/xaeroworldmap-fabric-1.20.4-1.44.2.jar"
+        },
+        {
+          "slug": "Mouse-Tweaks",
+          "version": "1.20-2.26-fabric",
+          "download_link": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/mjuG4AYd/MouseTweaks-fabric-mc1.20-2.26.jar"
+        },
+        {
+          "slug": "Sound-Physics-Remastered",
+          "version": "fabric-1.20.4-1.4.5",
+          "download_link": "https://cdn.modrinth.com/data/qyVF9oeo/versions/Yh3XWCNn/sound-physics-remastered-fabric-1.20.4-1.4.5.jar"
+        },
+        {
+          "slug": "Visuality",
+          "version": "0.7.4+1.20.4",
+          "download_link": "https://cdn.modrinth.com/data/rI0hvYcd/versions/pG2APhxP/visuality-0.7.4%2B1.20.4.jar"
+        },
+        {
+          "slug": "Falling-Leaves",
+          "version": "1.15.6+1.20.1",
+          "download_link": "https://cdn.modrinth.com/data/WhbRG4iK/versions/flPXaySR/fallingleaves-1.15.6%2B1.20.1.jar"
+        },
+        {
+          "slug": "Continuity",
+          "version": "3.0.0+1.20.2",
+          "download_link": "https://cdn.modrinth.com/data/1IjD5062/versions/WMwDkIY8/continuity-3.0.0%2B1.20.2.jar"
+        },
+        {
+          "slug": "Controlling",
+          "version": "15.0.5",
+          "download_link": "https://cdn.modrinth.com/data/xv94TkTM/versions/LfVlaR2u/Controlling-fabric-1.20.4-15.0.5.jar"
+        },
+        {
+          "slug": "Searchables",
+          "version": "1.0.6",
+          "download_link": "https://cdn.modrinth.com/data/fuuu3xnx/versions/CESw4Xj5/Searchables-fabric-1.20.4-1.0.6.jar"
+        }
+      ]
+    },
+    {
+      "name": "1.20.1",
+      "coreMods": [
+        {
+          "slug": "Vivecraft",
+          "version": "1.2.5",
+          "download_link": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/1.20.1-1.2.1-openxr/vivecraft-1.20.1-1.2.5-fabric.jar"
+        },
+        {
+          "slug": "Fabric-API",
+          "version": "0.92.11+1.20.1",
+          "download_link": "https://cdn.modrinth.com/data/P7dR8mSH/versions/xhLT3C5f/fabric-api-0.92.11%2B1.20.1.jar"
+        }
+      ],
+      "defaultMods": [
+        {
+          "slug": "Lithium",
+          "version": "mc1.20.1-0.11.4-fabric",
+          "download_link": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/iEcXOkz4/lithium-fabric-mc1.20.1-0.11.4.jar"
+        },
+        {
+          "slug": "Ferrite-Core",
+          "version": "6.0.1",
+          "download_link": "https://cdn.modrinth.com/data/uXXizFIs/versions/unerR5MN/ferritecore-6.0.1-fabric.jar"
+        },
+        {
+          "slug": "Sodium",
+          "version": "mc1.20.1-0.5.13-fabric",
+          "download_link": "https://cdn.modrinth.com/data/AANobbMI/versions/OihdIimA/sodium-fabric-0.5.13%2Bmc1.20.1.jar"
+        },
+        {
+          "slug": "Cloth-Config",
+          "version": "11.1.136+fabric",
+          "download_link": "https://cdn.modrinth.com/data/9s6osm5g/versions/2xQdCMyG/cloth-config-11.1.136-fabric.jar"
+        },
+        {
+          "slug": "Krypton",
+          "version": "0.2.3",
+          "download_link": "https://cdn.modrinth.com/data/fQEb0iXm/versions/jiDwS0W1/krypton-0.2.3.jar"
+        },
+        {
+          "slug": "ImmediatelyFast",
+          "version": "1.5.4+1.20.4-fabric",
+          "download_link": "https://cdn.modrinth.com/data/5ZwdcRci/versions/Us8JqrP9/ImmediatelyFast-Fabric-1.5.4%2B1.20.4.jar"
+        },
+        {
+          "slug": "Simple-Voice-Chat",
+          "version": "fabric-1.20.1-2.6.16",
+          "download_link": "https://cdn.modrinth.com/data/9eGKb6K1/versions/IwolUMB4/voicechat-fabric-1.20.1-2.6.16.jar"
+        },
+        {
+          "slug": "ModernFix",
+          "version": "5.24.0",
+          "download_link": "https://github.com/embeddedt/ModernFix/releases/download/5.24.0%2B1.20.1/modernfix-fabric-5.24.0+mc1.20.1.jar"
+        },
+        {
+          "slug": "Mod-Menu",
+          "version": "7.2.2",
+          "download_link": "https://cdn.modrinth.com/data/mOgUt4GM/versions/lEkperf6/modmenu-7.2.2.jar"
+        },
+        {
+          "slug": "Sodium-Extra",
+          "version": "mc1.20.1-0.5.9",
+          "download_link": "https://cdn.modrinth.com/data/PtjYWJkn/versions/mDbF0LZT/sodium-extra-0.5.9%2Bmc1.20.1.jar"
+        },
+        {
+          "slug": "Reeses-Sodium-Options",
+          "version": "mc1.20.1-1.7.2",
+          "download_link": "https://cdn.modrinth.com/data/Bh37bMuy/versions/Rc9pkPug/reeses_sodium_options-1.7.2%2Bmc1.20.1-build.101.jar"
+        },
+        {
+          "slug": "Indium",
+          "version": "1.0.36+mc1.20.1",
+          "download_link": "https://cdn.modrinth.com/data/Orvt0mRa/versions/nQHYSjxO/indium-1.0.36%2Bmc1.20.1.jar"
+        },
+        {
+          "slug": "Dynamic-FPS",
+          "version": "3.11.4",
+          "download_link": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/QwPQBhiQ/dynamic-fps-3.11.4%2Bminecraft-1.20.0-fabric.jar"
+        },
+        {
+          "slug": "Jade",
+          "version": "11.13.3+fabric",
+          "download_link": "https://cdn.modrinth.com/data/nvQzSEkH/versions/ahavHbAT/Jade-1.20-Fabric-11.13.3.jar"
+        },
+        {
+          "slug": "AppleSkin",
+          "version": "2.5.2+mc1.20.1",
+          "download_link": "https://cdn.modrinth.com/data/EsAfCjCV/versions/N5XeV21r/appleskin-fabric-mc1.20.1-2.5.2.jar"
+        },
+        {
+          "slug": "Xaeros-Minimap",
+          "version": "fabric-1.20.1-26.4.2",
+          "download_link": "https://cdn.modrinth.com/data/1bokaNcj/versions/VqmyLcPM/xaerominimap-fabric-1.20.1-26.4.2.jar"
+        },
+        {
+          "slug": "Xaeros-World-Map",
+          "version": "fabric-1.20.1-1.44.2",
+          "download_link": "https://cdn.modrinth.com/data/NcUtCpym/versions/UU5YGsgn/xaeroworldmap-fabric-1.20.1-1.44.2.jar"
+        },
+        {
+          "slug": "Mouse-Tweaks",
+          "version": "1.20-2.26-fabric",
+          "download_link": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/mjuG4AYd/MouseTweaks-fabric-mc1.20-2.26.jar"
+        },
+        {
+          "slug": "Sound-Physics-Remastered",
+          "version": "fabric-1.20.1-1.4.10",
+          "download_link": "https://cdn.modrinth.com/data/qyVF9oeo/versions/e5jXJ6q4/sound-physics-remastered-fabric-1.20.1-1.4.10.jar"
+        },
+        {
+          "slug": "Visuality",
+          "version": "0.7.1+1.20",
+          "download_link": "https://cdn.modrinth.com/data/rI0hvYcd/versions/uhvQD6Ny/visuality-0.7.1%2B1.20.jar"
+        },
+        {
+          "slug": "Falling-Leaves",
+          "version": "1.15.6+1.20.1",
+          "download_link": "https://cdn.modrinth.com/data/WhbRG4iK/versions/flPXaySR/fallingleaves-1.15.6%2B1.20.1.jar"
+        },
+        {
+          "slug": "Continuity",
+          "version": "3.0.0+1.20.1",
+          "download_link": "https://cdn.modrinth.com/data/1IjD5062/versions/qGTDcjHM/continuity-3.0.0%2B1.20.1.jar"
+        },
+        {
+          "slug": "Controlling",
+          "version": "12.0.2",
+          "download_link": "https://cdn.modrinth.com/data/xv94TkTM/versions/6ipZLQSK/Controlling-fabric-1.20.1-12.0.2.jar"
+        },
+        {
+          "slug": "Searchables",
+          "version": "1.0.3",
+          "download_link": "https://cdn.modrinth.com/data/fuuu3xnx/versions/eh4IBlu2/Searchables-fabric-1.20.1-1.0.3.jar"
+        }
+      ]
+    },
+    {
+      "name": "1.19.4",
+      "coreMods": [
+        {
+          "slug": "Vivecraft",
+          "version": "1.2.5",
+          "download_link": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/1.19.4-1.2.1-openxr/vivecraft-1.19.4-1.2.5-fabric.jar"
+        },
+        {
+          "slug": "Fabric-API",
+          "version": "0.87.2",
+          "download_link": "https://github.com/FabricMC/fabric/releases/download/0.87.2%2B1.19.4/fabric-api-0.87.2+1.19.4.jar"
+        }
+      ],
+      "defaultMods": [
+        {
+          "slug": "Simple-Voice-Chat",
+          "version": "fabric-1.19.4-2.5.12",
+          "download_link": "https://cdn.modrinth.com/data/9eGKb6K1/versions/CUKg92Gx/voicechat-fabric-1.19.4-2.5.12.jar"
+        },
+        {
+          "slug": "Lithium",
+          "version": "mc1.19.4-0.11.1",
+          "download_link": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/14hWYkog/lithium-fabric-mc1.19.4-0.11.1.jar"
+        },
+        {
+          "slug": "Ferrite-Core",
+          "version": "5.2.0-fabric",
+          "download_link": "https://cdn.modrinth.com/data/uXXizFIs/versions/RbR7EG8T/ferritecore-5.2.0-fabric.jar"
+        },
+        {
+          "slug": "Smooth-Boot",
+          "version": "1.7.0",
+          "download_link": "https://cdn.modrinth.com/data/FWumhS4T/versions/I9TkHxLI/smoothboot-fabric-1.19.4-1.7.0.jar"
+        },
+        {
+          "slug": "Sodium",
+          "version": "mc1.19.4-0.4.10",
+          "download_link": "https://cdn.modrinth.com/data/AANobbMI/versions/b4hTi3mo/sodium-fabric-mc1.19.4-0.4.10%2Bbuild.24.jar"
+        },
+        {
+          "slug": "Cloth-Config",
+          "version": "10.1.135+fabric",
+          "download_link": "https://cdn.modrinth.com/data/9s6osm5g/versions/ZTMfeJij/cloth-config-10.1.135-fabric.jar"
+        },
+        {
+          "slug": "Starlight",
+          "version": "1.1.1+1.19",
+          "download_link": "https://cdn.modrinth.com/data/H8CaAYZC/versions/1.1.1%2B1.19/starlight-1.1.1%2Bfabric.ae22326.jar"
+        },
+        {
+          "slug": "Krypton",
+          "version": "0.2.2",
+          "download_link": "https://cdn.modrinth.com/data/fQEb0iXm/versions/Tncui9tU/krypton-0.2.2.jar"
+        },
+        {
+          "slug": "Better-Biome-Blend",
+          "version": "1.19.4-1.4.0",
+          "download_link": "https://cdn.modrinth.com/data/Rs6c7WyL/versions/MhBi7CNT/betterbiomeblend-1.19.4-1.4.0.jar"
+        },
+        {
+          "slug": "Fabric-Language-Kotlin",
+          "version": "1.13.11+kotlin.2.3.21",
+          "download_link": "https://cdn.modrinth.com/data/Ha28R6CL/versions/2i87JpYj/fabric-language-kotlin-1.13.11%2Bkotlin.2.3.21.jar"
+        },
+        {
+          "slug": "ImmediatelyFast",
+          "version": "1.2.11+1.19.4-fabric",
+          "download_link": "https://cdn.modrinth.com/data/5ZwdcRci/versions/ezKTj0NE/ImmediatelyFast-Fabric-1.2.11%2B1.19.4.jar"
+        },
+        {
+          "slug": "Noxesium",
+          "version": "0.1.8",
+          "download_link": "https://cdn.modrinth.com/data/Kw7Sm3Xf/versions/5QKzTtlI/noxesium-0.1.8.jar"
+        },
+        {
+          "slug": "ModernFix",
+          "version": "5.7.2+mc1.19.4",
+          "download_link": "https://cdn.modrinth.com/data/nmDcB62a/versions/LXlsO4Vo/modernfix-fabric-5.7.2%2Bmc1.19.4.jar"
+        },
+        {
+          "slug": "EntityCulling",
+          "version": "1.10.1",
+          "download_link": "https://cdn.modrinth.com/data/NNAgCjsB/versions/6mDhobgd/entityculling-fabric-1.10.1-mc1.19.4.jar"
+        },
+        {
+          "slug": "Mod-Menu",
+          "version": "6.3.1",
+          "download_link": "https://cdn.modrinth.com/data/mOgUt4GM/versions/lMqXEzUw/modmenu-6.3.1.jar"
+        },
+        {
+          "slug": "Sodium-Extra",
+          "version": "mc1.19.4-0.4.18",
+          "download_link": "https://cdn.modrinth.com/data/PtjYWJkn/versions/YknbqkHe/sodium-extra-0.4.18%2Bmc1.19.4-build.100.jar"
+        },
+        {
+          "slug": "Reeses-Sodium-Options",
+          "version": "mc1.19.4-1.6.3",
+          "download_link": "https://cdn.modrinth.com/data/Bh37bMuy/versions/vjKE54Zq/reeses_sodium_options-1.6.3%2Bmc1.19.4-build.90.jar"
+        },
+        {
+          "slug": "Indium",
+          "version": "1.0.19+mc1.19.4",
+          "download_link": "https://cdn.modrinth.com/data/Orvt0mRa/versions/oYQsfz9e/indium-1.0.19%2Bmc1.19.4.jar"
+        },
+        {
+          "slug": "Dynamic-FPS",
+          "version": "3.11.4",
+          "download_link": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/O4myvLCI/dynamic-fps-3.11.4%2Bminecraft-1.19.4-fabric.jar"
+        },
+        {
+          "slug": "Jade",
+          "version": "10.4.0",
+          "download_link": "https://cdn.modrinth.com/data/nvQzSEkH/versions/4bCqgRsR/Jade-1.19.4-fabric-10.4.0.jar"
+        },
+        {
+          "slug": "AppleSkin",
+          "version": "2.5.1+mc1.19.4",
+          "download_link": "https://cdn.modrinth.com/data/EsAfCjCV/versions/aIpOZwoo/appleskin-fabric-mc1.19.4-2.5.1.jar"
+        },
+        {
+          "slug": "Xaeros-Minimap",
+          "version": "25.2.10_Fabric_1.19.4",
+          "download_link": "https://cdn.modrinth.com/data/1bokaNcj/versions/v79Kiydp/Xaeros_Minimap_25.2.10_Fabric_1.19.4.jar"
+        },
+        {
+          "slug": "Xaeros-World-Map",
+          "version": "1.39.12_Fabric_1.19.4",
+          "download_link": "https://cdn.modrinth.com/data/NcUtCpym/versions/Zs1k6oKV/XaerosWorldMap_1.39.12_Fabric_1.19.4.jar"
+        },
+        {
+          "slug": "Mouse-Tweaks",
+          "version": "1.19.4-2.24-fabric",
+          "download_link": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/sjDYaHEo/MouseTweaks-fabric-mc1.19.4-2.24.jar"
+        },
+        {
+          "slug": "Sound-Physics-Remastered",
+          "version": "fabric-1.19.4-1.1.1",
+          "download_link": "https://cdn.modrinth.com/data/qyVF9oeo/versions/vCR4KOzC/soundphysics-fabric-1.19.4-1.1.1.jar"
+        },
+        {
+          "slug": "Visuality",
+          "version": "0.7.0",
+          "download_link": "https://cdn.modrinth.com/data/rI0hvYcd/versions/8YMUO06d/visuality-0.7.0.jar"
+        },
+        {
+          "slug": "Falling-Leaves",
+          "version": "1.15.6+1.20.1",
+          "download_link": "https://cdn.modrinth.com/data/WhbRG4iK/versions/flPXaySR/fallingleaves-1.15.6%2B1.20.1.jar"
+        },
+        {
+          "slug": "Continuity",
+          "version": "3.0.0+1.19.4",
+          "download_link": "https://cdn.modrinth.com/data/1IjD5062/versions/kHdjiepB/continuity-3.0.0%2B1.19.4.jar"
+        },
+        {
+          "slug": "Controlling",
+          "version": "11.1.5",
+          "download_link": "https://cdn.modrinth.com/data/xv94TkTM/versions/yM2MSDnc/Controlling-fabric-1.19.4-11.1.5.jar"
+        },
+        {
+          "slug": "Searchables",
+          "version": "1.0.3",
+          "download_link": "https://cdn.modrinth.com/data/fuuu3xnx/versions/ve9kcBZR/Searchables-fabric-1.19.4-1.0.3.jar"
+        }
+      ]
+    },
+    {
+      "name": "1.19.2",
+      "coreMods": [
+        {
+          "slug": "Vivecraft",
+          "version": "1.2.5",
+          "download_link": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/1.19.2-1.2.1-openxr/vivecraft-1.19.2-1.2.5-fabric.jar"
+        },
+        {
+          "slug": "Fabric-API",
+          "version": "0.77.0",
+          "download_link": "https://github.com/FabricMC/fabric/releases/download/0.77.0%2B1.19.2/fabric-api-0.77.0+1.19.2.jar"
+        }
+      ],
+      "defaultMods": [
+        {
+          "slug": "LazyDFU",
+          "version": "0.1.3",
+          "download_link": "https://cdn.modrinth.com/data/hvFnDODi/versions/0.1.3/lazydfu-0.1.3.jar"
+        },
+        {
+          "slug": "Simple-Voice-Chat",
+          "version": "fabric-1.19.2-2.6.16",
+          "download_link": "https://cdn.modrinth.com/data/9eGKb6K1/versions/XVhLNhrC/voicechat-fabric-1.19.2-2.6.16.jar"
+        },
+        {
+          "slug": "Lithium",
+          "version": "mc1.19.2-0.11.1",
+          "download_link": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/m6sVgAi6/lithium-fabric-mc1.19.2-0.11.1.jar"
+        },
+        {
+          "slug": "Ferrite-Core",
+          "version": "5.0.3-fabric",
+          "download_link": "https://cdn.modrinth.com/data/uXXizFIs/versions/kwjHqfz7/ferritecore-5.0.3-fabric.jar"
+        },
+        {
+          "slug": "Smooth-Boot",
+          "version": "1.7.1",
+          "download_link": "https://cdn.modrinth.com/data/FWumhS4T/versions/1.19-1.7.1/smoothboot-fabric-1.19-1.7.1.jar"
+        },
+        {
+          "slug": "Sodium",
+          "version": "mc1.19.2-0.4.4",
+          "download_link": "https://cdn.modrinth.com/data/AANobbMI/versions/rAfhHfow/sodium-fabric-mc1.19.2-0.4.4%2Bbuild.18.jar"
+        },
+        {
+          "slug": "Cloth-Config",
+          "version": "8.3.134+fabric",
+          "download_link": "https://cdn.modrinth.com/data/9s6osm5g/versions/ZpV0fKbO/cloth-config-8.3.134-fabric.jar"
+        },
+        {
+          "slug": "Starlight",
+          "version": "1.1.1+1.19",
+          "download_link": "https://cdn.modrinth.com/data/H8CaAYZC/versions/1.1.1%2B1.19/starlight-1.1.1%2Bfabric.ae22326.jar"
+        },
+        {
+          "slug": "Krypton",
+          "version": "0.2.1",
+          "download_link": "https://cdn.modrinth.com/data/fQEb0iXm/versions/0.2.1/krypton-0.2.1.jar"
+        },
+        {
+          "slug": "Better-Biome-Blend",
+          "version": "1.19.2-1.4.0",
+          "download_link": "https://cdn.modrinth.com/data/Rs6c7WyL/versions/TZiGJkbd/betterbiomeblend-1.19.2-1.4.0.jar"
+        },
+        {
+          "slug": "ImmediatelyFast",
+          "version": "1.4.0+1.19.2-fabric",
+          "download_link": "https://cdn.modrinth.com/data/5ZwdcRci/versions/gPV1o5PO/ImmediatelyFast-Fabric-1.4.0%2B1.19.2.jar"
+        },
+        {
+          "slug": "ModernFix",
+          "version": "5.18.1+mc1.19.2",
+          "download_link": "https://cdn.modrinth.com/data/nmDcB62a/versions/e9jrKKyY/modernfix-fabric-5.18.1%2Bmc1.19.2.jar"
+        },
+        {
+          "slug": "EntityCulling",
+          "version": "1.6.1-mc1.19.2",
+          "download_link": "https://cdn.modrinth.com/data/NNAgCjsB/versions/twdGLDHv/entityculling-fabric-1.6.1-mc1.19.2.jar"
+        },
+        {
+          "slug": "Mod-Menu",
+          "version": "4.1.2",
+          "download_link": "https://cdn.modrinth.com/data/mOgUt4GM/versions/V4hnfgRO/modmenu-4.1.2.jar"
+        },
+        {
+          "slug": "Sodium-Extra",
+          "version": "mc1.19.2-0.4.16",
+          "download_link": "https://cdn.modrinth.com/data/PtjYWJkn/versions/MTxUvPFz/sodium-extra-0.4.16%2Bmc1.19.2-build.90.jar"
+        },
+        {
+          "slug": "Reeses-Sodium-Options",
+          "version": "mc1.19.2-1.6.4",
+          "download_link": "https://cdn.modrinth.com/data/Bh37bMuy/versions/uCsFu5xs/reeses_sodium_options-1.6.4%2Bmc1.19.2-build.93.jar"
+        },
+        {
+          "slug": "Indium",
+          "version": "1.0.9+mc1.19.2",
+          "download_link": "https://cdn.modrinth.com/data/Orvt0mRa/versions/yTfou6df/indium-1.0.9%2Bmc1.19.2.jar"
+        },
+        {
+          "slug": "Dynamic-FPS",
+          "version": "3.11.4",
+          "download_link": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/Q8DU8d07/dynamic-fps-3.11.4%2Bminecraft-1.19.0-fabric.jar"
+        },
+        {
+          "slug": "Jade",
+          "version": "8.7.3",
+          "download_link": "https://cdn.modrinth.com/data/nvQzSEkH/versions/ZASePpsm/Jade-1.19.1-fabric-8.7.3.jar"
+        },
+        {
+          "slug": "AppleSkin",
+          "version": "2.5.1+mc1.19.2",
+          "download_link": "https://cdn.modrinth.com/data/EsAfCjCV/versions/tpQpTIMn/appleskin-fabric-mc1.19.2-2.5.1.jar"
+        },
+        {
+          "slug": "Xaeros-Minimap",
+          "version": "fabric-1.19.2-26.4.2",
+          "download_link": "https://cdn.modrinth.com/data/1bokaNcj/versions/HgX0mHL4/xaerominimap-fabric-1.19.2-26.4.2.jar"
+        },
+        {
+          "slug": "Xaeros-World-Map",
+          "version": "fabric-1.19.2-1.44.2",
+          "download_link": "https://cdn.modrinth.com/data/NcUtCpym/versions/DlitF0M9/xaeroworldmap-fabric-1.19.2-1.44.2.jar"
+        },
+        {
+          "slug": "Mouse-Tweaks",
+          "version": "1.19-2.22-fabric",
+          "download_link": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/1.19-2.22-fabric/MouseTweaks-fabric-mc1.19-2.22.jar"
+        },
+        {
+          "slug": "Sound-Physics-Remastered",
+          "version": "fabric-1.19.2-1.4.5",
+          "download_link": "https://cdn.modrinth.com/data/qyVF9oeo/versions/D7fOLtmp/sound-physics-remastered-fabric-1.19.2-1.4.5.jar"
+        },
+        {
+          "slug": "Visuality",
+          "version": "0.5.6",
+          "download_link": "https://cdn.modrinth.com/data/rI0hvYcd/versions/TrPcZLjs/visuality-0.5.6.jar"
+        },
+        {
+          "slug": "Falling-Leaves",
+          "version": "1.13.0",
+          "download_link": "https://cdn.modrinth.com/data/WhbRG4iK/versions/aufE28Na/fallingleaves-1.13.0%2B1.19.2.jar"
+        },
+        {
+          "slug": "Continuity",
+          "version": "2.0.2+1.19",
+          "download_link": "https://cdn.modrinth.com/data/1IjD5062/versions/Ql3Ho9eR/continuity-2.0.2%2B1.19.jar"
+        },
+        {
+          "slug": "Controlling",
+          "version": "10.0+7",
+          "download_link": "https://cdn.modrinth.com/data/xv94TkTM/versions/7mGcFotW/Controlling-fabric-1.19.2-10.0%2B7.jar"
+        },
+        {
+          "slug": "Searchables",
+          "version": "1.0.2",
+          "download_link": "https://cdn.modrinth.com/data/fuuu3xnx/versions/YtzPnOQv/Searchables-fabric-1.19.2-1.0.2.jar"
+        }
+      ]
+    }
+  ]
+}

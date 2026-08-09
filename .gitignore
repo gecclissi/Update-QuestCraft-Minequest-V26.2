@@ -1,0 +1,49 @@
+# ---- Secrets / signing (NEVER commit) ----
+*.keystore
+*.jks
+*.p12
+*.pepk
+*.pem
+*.key
+keystore.properties
+local.properties
+**/qcxr.keystore
+
+# ---- Credentials / logs that may contain account tokens ----
+*logcat*.txt
+device-logcat.txt
+*.log
+auth*.json
+*token*.json
+
+# ---- Minecraft / runtime binaries (must NOT be redistributed / too large) ----
+*.apk
+*.aab
+JRE-*.zip
+*.jar            # build outputs & mod jars are fetched at runtime, not committed
+!gradle/wrapper/gradle-wrapper.jar
+# Transparency/source-compliance binaries we DO ship in the repo (LGPL jars).
+# The APK stays ignored above (*.apk) because it is too large for git.
+!release-assets/*.jar
+
+# ---- Build outputs & caches ----
+build/
+.gradle/
+out/
+bin/
+obj/
+node_modules/
+Library/          # Unity
+Temp/             # Unity
+Logs/             # Unity
+UserSettings/     # Unity
+*.orig
+*.bak
+*.stripped.bak
+
+# ---- IDE / OS ----
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

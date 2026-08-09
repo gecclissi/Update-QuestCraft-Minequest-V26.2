@@ -1,0 +1,288 @@
+diff --git a/src/main/java/pojlib/APIHandler.java b/src/main/java/pojlib/APIHandler.java
+index b121cee..9a9e71c 100644
+--- a/src/main/java/pojlib/APIHandler.java
++++ b/src/main/java/pojlib/APIHandler.java
+@@ -110,7 +110,7 @@ public class APIHandler {
+         return new Gson().fromJson(postRaw(url + parseQueries(query), body.toString()), tClass);
+     }
+ 
+-    public static final String SUPPORTED_VERSIONS = "https://raw.githubusercontent.com/QuestCraftPlusPlus/Pojlib/refs/heads/" + Constants.GIT_BRANCH + "/supportedVersions.json";
++    public static final String SUPPORTED_VERSIONS = "bundled:supportedVersions.json";
+ 
+     public static String[] getQCSupportedVersions(Context ctx) {
+         File versionsJson = new File(Constants.USER_HOME + "/supportedVersions.json");
+diff --git a/src/main/java/pojlib/InstanceHandler.java b/src/main/java/pojlib/InstanceHandler.java
+index 23c66c0..5370e38 100644
+--- a/src/main/java/pojlib/InstanceHandler.java
++++ b/src/main/java/pojlib/InstanceHandler.java
+@@ -41,8 +41,8 @@ import pojlib.util.Logger;
+ import pojlib.util.json.ModrinthIndexJson;
+ 
+ public class InstanceHandler {
+-    public static final String MODS = "https://raw.githubusercontent.com/QuestCraftPlusPlus/Pojlib/refs/heads/" + Constants.GIT_BRANCH + "/mods.json";
+-    public static final String DEV_MODS = "https://raw.githubusercontent.com/QuestCraftPlusPlus/Pojlib/refs/heads/" + Constants.GIT_BRANCH + "/devmods.json";
++    public static final String MODS = "bundled:mods.json";
++    public static final String DEV_MODS = "bundled:devmods.json";
+ 
+     public static MinecraftInstances.Instance create(Activity activity, MinecraftInstances instances, String instanceName, String userHome, String modLoader, String mrpackFilePath, String imageURL) {
+         File mrpackJson = new File(Constants.USER_HOME + "/instances/" + instanceName.toLowerCase(Locale.ROOT).replaceAll(" ", "_") + "/setup/modrinth.index.json");
+diff --git a/src/main/java/pojlib/install/Installer.java b/src/main/java/pojlib/install/Installer.java
+index b7c6118..155932c 100644
+--- a/src/main/java/pojlib/install/Installer.java
++++ b/src/main/java/pojlib/install/Installer.java
+@@ -31,28 +31,110 @@ import java.util.concurrent.TimeUnit;
+ public class Installer {
+ 
+     public static void installJVM(Activity activity, boolean force) {
+-        Logger.getInstance().appendToLog("Checking JRE");
+-        File jre = new File(activity.getFilesDir(), "runtimes/JRE");
++        installJVM(activity, force, "JRE");
++    }
++
++    // runtimeName is "JRE" (downloaded Java 22, default) or "JRE-25" (bundled Java 25 for MC 26.x).
++    public static void installJVM(Activity activity, boolean force, String runtimeName) {
++        Logger.getInstance().appendToLog("Checking JRE (" + runtimeName + ")");
++        File jre = new File(activity.getFilesDir(), "runtimes/" + runtimeName);
+         String jreURL = "https://github.com/QuestCraftPlusPlus/android-openjdk-build-multiarch/releases/latest/download/JRE.zip";
+ 
+         try {
+-            if (!jre.exists() || force) {
+-                Logger.getInstance().appendToLog("Installing JRE");
+-                File jreZip = new File(activity.getFilesDir() + "/runtimes/JRE.zip");
+-                DownloadUtils.downloadFile(jreURL, jreZip);
+-                DownloadManager.reset();
+-                FileUtil.unzipArchive(jreZip.getPath(), activity.getFilesDir() + "/runtimes/JRE");
+-                Files.copy(Paths.get(activity.getApplicationInfo().nativeLibraryDir + "/libawt_xawt.so"), Paths.get(activity.getFilesDir() + "/runtimes/JRE/lib/libawt_xawt.so"));
+-                jreZip.delete();
++            if (isRuntimeComplete(jre) && !force) {
++                Logger.getInstance().appendToLog("JRE already installed (" + runtimeName + ")");
++                return;
+             }
+ 
+-            Logger.getInstance().appendToLog("JRE installed");
+-        } catch (IOException e) {
++            Logger.getInstance().appendToLog("Installing " + runtimeName);
++            File runtimesDir = new File(activity.getFilesDir(), "runtimes");
++            File jreZip = new File(runtimesDir, runtimeName + ".zip");
++
++            boolean installed = false;
++            String lastError = null;
++            // Extraction used to write straight into the final runtime dir with a tiny buffer.
++            // The ~96MB "lib/modules" entry could be interrupted (ANR/kill), leaving a
++            // half-populated dir that the old existence-only guard never repaired -> the JVM's
++            // libjvm.so was missing and the game crashed on launch. Extract into a temp dir,
++            // verify the JVM is actually there, then atomically swap it in. Retry a few times.
++            for (int attempt = 1; attempt <= 3 && !installed; attempt++) {
++                try {
++                    if (!jreZip.exists() || jreZip.length() == 0) {
++                        if (runtimeName.equals("JRE-25")) {
++                            // Java 25 runtime is bundled inside the APK because MC 26.x Fabric mods require Java >= 25.
++                            DownloadUtils.downloadFile("bundled:JRE-25.zip", jreZip);
++                        } else {
++                            DownloadUtils.downloadFile(jreURL, jreZip);
++                        }
++                        DownloadManager.reset();
++                    }
++
++                    File jreTmp = new File(runtimesDir, runtimeName + ".tmp");
++                    deleteRecursively(jreTmp);
++                    if (!jreTmp.mkdirs()) throw new IOException("Could not create temp dir " + jreTmp);
++                    FileUtil.unzipArchive(jreZip.getPath(), jreTmp.getPath());
++
++                    if (!isRuntimeComplete(jreTmp)) {
++                        Logger.getInstance().appendToLog("JRE extraction incomplete (attempt " + attempt + "/3); retrying");
++                        deleteRecursively(jreTmp);
++                        jreZip.delete(); // re-download next attempt in case the archive was truncated
++                        continue;
++                    }
++
++                    // libawt_xawt.so (X11 AWT) is optional on this headless/LWJGL setup and is not
++                    // shipped in either runtime zip; copy it only if the APK actually provides one.
++                    // A missing source must never abort the install (it previously did).
++                    try {
++                        File awt = new File(jreTmp, "lib/libawt_xawt.so");
++                        File awtSrc = new File(activity.getApplicationInfo().nativeLibraryDir, "libawt_xawt.so");
++                        if (!awt.exists() && awtSrc.exists()) {
++                            Files.copy(awtSrc.toPath(), awt.toPath());
++                        }
++                    } catch (IOException awtEx) {
++                        Logger.getInstance().appendToLog("Note: libawt_xawt.so not copied (" + awtEx.getMessage() + "); continuing");
++                    }
++
++                    if (jre.exists()) deleteRecursively(jre);
++                    FileUtils.moveDirectory(jreTmp, jre);
++                    installed = isRuntimeComplete(jre);
++                } catch (IOException e) {
++                    lastError = String.valueOf(e);
++                    Logger.getInstance().appendToLog("JRE install attempt " + attempt + " failed: " + e);
++                }
++            }
++
++            if (installed) {
++                jreZip.delete();
++                Logger.getInstance().appendToLog("JRE installed (" + runtimeName + ")");
++            } else {
++                Logger.getInstance().appendToLog("Failed to install JRE (" + runtimeName + ")"
++                        + (lastError != null ? ": " + lastError : ""));
++            }
++        } catch (Throwable e) {
+             Logger.getInstance().appendToLog("Failed to install JRE: " + e.getMessage());
+             e.printStackTrace();
+         }
+     }
+ 
++    // A runtime is only usable if the launcher (bin/java) and the JVM shared library
++    // (lib/server/libjvm.so) are both present. Checking real files instead of just the
++    // directory means an interrupted extraction is detected and repaired, not skipped.
++    private static boolean isRuntimeComplete(File jre) {
++        return jre.isDirectory()
++                && new File(jre, "bin/java").exists()
++                && new File(jre, "lib/server/libjvm.so").exists();
++    }
++
++    private static void deleteRecursively(File f) {
++        if (f == null || !f.exists()) return;
++        try {
++            if (f.isDirectory()) FileUtils.deleteDirectory(f);
++            else f.delete();
++        } catch (IOException ignored) {
++            // best-effort cleanup
++        }
++    }
++
+     // Will only download client if it is missing, however it will overwrite if sha1 does not match the downloaded client
+     // Returns client classpath
+     public static CompletableFuture<String> installClient(VersionInfo minecraftVersionInfo, String gameDir) throws IOException {
+diff --git a/src/main/java/pojlib/util/JREUtils.java b/src/main/java/pojlib/util/JREUtils.java
+index c5b582b..ad21512 100644
+--- a/src/main/java/pojlib/util/JREUtils.java
++++ b/src/main/java/pojlib/util/JREUtils.java
+@@ -40,6 +40,21 @@ public class JREUtils {
+     private static String sNativeLibDir;
+     private static String runtimeDir;
+ 
++    /**
++     * Select the bundled runtime for an instance. MC 26.x Fabric mods require Java 25,
++     * so those versions use the bundled "JRE-25"; everything else keeps the downloaded
++     * Java 22 runtime ("JRE") so the validated 1.19.x-1.21.x baseline is unchanged.
++     */
++    public static String runtimeNameFor(MinecraftInstances.Instance instance) {
++        if (instance != null && instance.versionName != null) {
++            try {
++                int major = Integer.parseInt(instance.versionName.split("\\.")[0].trim());
++                if (major >= 26) return "JRE-25";
++            } catch (NumberFormatException ignored) {}
++        }
++        return "JRE";
++    }
++
+     public static String findInLdLibPath(String libName) {
+         if(Os.getenv("LD_LIBRARY_PATH")==null) {
+             try {
+@@ -61,6 +76,14 @@ public class JREUtils {
+     }
+ 
+     public static boolean initJavaRuntime() {
++        // Fail fast if the runtime is incomplete (e.g. an interrupted extraction left
++        // libjvm.so missing). Otherwise dlopen of the bare "server/libjvm.so" name fails
++        // without runtimeDir in the error string, so the old check wrongly returned true
++        // and the game then crashed natively while creating the JVM.
++        if (runtimeDir != null && !new File(runtimeDir, "lib/server/libjvm.so").exists()) {
++            Logger.getInstance().appendToLog("ERROR! libjvm.so missing from runtime (" + runtimeDir + "); JRE needs reinstall.");
++            return false;
++        }
+         dlopen(findInLdLibPath("server/libjvm.so"));
+         dlopen(findInLdLibPath("libverify.so"));
+         dlopen(findInLdLibPath("libjava.so"));
+@@ -144,15 +167,17 @@ public class JREUtils {
+     public static void relocateLibPath(final Context ctx, MinecraftInstances.Instance instance) {
+         sNativeLibDir = ctx.getApplicationInfo().nativeLibraryDir;
+ 
+-        LD_LIBRARY_PATH = ctx.getFilesDir() + "/runtimes/JRE/bin:" + ctx.getFilesDir() + "/runtimes/JRE/lib:" +
++        String rt = runtimeNameFor(instance);
++        LD_LIBRARY_PATH = ctx.getFilesDir() + "/runtimes/" + rt + "/bin:" + ctx.getFilesDir() + "/runtimes/" + rt + "/lib:" +
+                 "/system/lib64:/vendor/lib64:/vendor/lib64/hw:" + ctx.getDataDir().toPath().resolve(instance.instanceName) + ":" +
+                 sNativeLibDir;
+     }
+ 
+     public static void setJavaEnvironment(Activity activity, MinecraftInstances.Instance instance) throws Throwable {
+         Map<String, String> envMap = new ArrayMap<>();
++        String rt = runtimeNameFor(instance);
+         envMap.put("POJLIB_NATIVEDIR", activity.getApplicationInfo().nativeLibraryDir);
+-        envMap.put("JAVA_HOME", activity.getFilesDir() + "/runtimes/JRE");
++        envMap.put("JAVA_HOME", activity.getFilesDir() + "/runtimes/" + rt);
+         envMap.put("HOME", instance.gameDir);
+         //envMap.put("APP_HOME", Constants.USER_HOME);
+         envMap.put("TMPDIR", activity.getCacheDir().getAbsolutePath());
+@@ -161,7 +186,7 @@ public class JREUtils {
+         envMap.put("MG_DIR_PATH", activity.getFilesDir() + "/mg");
+ 
+         envMap.put("LD_LIBRARY_PATH", LD_LIBRARY_PATH);
+-        envMap.put("PATH", activity.getFilesDir() + "/runtimes/JRE/bin:" + Os.getenv("PATH"));
++        envMap.put("PATH", activity.getFilesDir() + "/runtimes/" + rt + "/bin:" + Os.getenv("PATH"));
+ 
+         File mg = new File(activity.getFilesDir() + "/mg");
+         mg.mkdirs();
+@@ -183,8 +208,8 @@ public class JREUtils {
+             Os.setenv(env.getKey(), env.getValue(), true);
+         }
+ 
+-        File serverFile = new File(activity.getFilesDir() + "/runtimes/JRE/lib/server/libjvm.so");
+-        jvmLibraryPath = activity.getFilesDir() + "/runtimes/JRE/lib/" + (serverFile.exists() ? "server" : "client");
++        File serverFile = new File(activity.getFilesDir() + "/runtimes/" + rt + "/lib/server/libjvm.so");
++        jvmLibraryPath = activity.getFilesDir() + "/runtimes/" + rt + "/lib/" + (serverFile.exists() ? "server" : "client");
+         Log.d("DynamicLoader","Base LD_LIBRARY_PATH: "+LD_LIBRARY_PATH);
+         Log.d("DynamicLoader","Internal LD_LIBRARY_PATH: "+jvmLibraryPath+":"+LD_LIBRARY_PATH);
+         setLdLibraryPath(jvmLibraryPath+":"+LD_LIBRARY_PATH);
+@@ -192,7 +217,8 @@ public class JREUtils {
+ 
+     // Called before game launch to ensure all files are present and correct
+     public static boolean prelaunchCheck(Activity activity, MinecraftInstances.Instance instance) throws Throwable {
+-        runtimeDir = activity.getFilesDir() + "/runtimes/JRE";
++        String rt = runtimeNameFor(instance);
++        runtimeDir = activity.getFilesDir() + "/runtimes/" + rt;
+         JREUtils.relocateLibPath(activity, instance);
+         setJavaEnvironment(activity, instance);
+ 
+@@ -201,9 +227,9 @@ public class JREUtils {
+         Installer.installLibraries(MinecraftMeta.getVersionInfo(instance.versionName), Constants.USER_HOME).get();
+         Installer.installAssets(MinecraftMeta.getVersionInfo(instance.versionName), Constants.USER_HOME).get();
+ 
+-        Installer.installJVM(activity, false);
++        Installer.installJVM(activity, false, rt);
+         if(!initJavaRuntime()) {
+-            Installer.installJVM(activity, true);
++            Installer.installJVM(activity, true, rt);
+             return initJavaRuntime();
+         }
+ 
+@@ -308,7 +334,7 @@ public class JREUtils {
+             Logger.getInstance().appendToLog("Couldn't write DNS servers! " + e.getMessage());
+         }
+         return new ArrayList<>(Arrays.asList(
+-                "-Djava.home=" + new File(ctx.getFilesDir(), "runtimes/JRE"),
++                "-Djava.home=" + new File(ctx.getFilesDir(), "runtimes/" + runtimeNameFor(instance)),
+                 "-Djava.io.tmpdir=" + ctx.getCacheDir().getAbsolutePath(),
+                 "-Duser.home=" + instance.gameDir,
+                 "-Duser.language=" + System.getProperty("user.language"),
+diff --git a/src/main/java/pojlib/util/download/DownloadUtils.java b/src/main/java/pojlib/util/download/DownloadUtils.java
+index b1d6896..3c320ce 100644
+--- a/src/main/java/pojlib/util/download/DownloadUtils.java
++++ b/src/main/java/pojlib/util/download/DownloadUtils.java
+@@ -52,6 +52,16 @@ public class DownloadUtils {
+ 
+     public static void downloadFile(String url, File out, long size) throws IOException {
+         Objects.requireNonNull(out.getParentFile()).mkdirs();
++        if (url.startsWith("bundled:")) {
++            String res = url.substring("bundled:".length());
++            try (InputStream is = DownloadUtils.class.getClassLoader().getResourceAsStream(res)) {
++                if (is == null) throw new IOException("Bundled resource not found: " + res);
++                try (OutputStream os = new BufferedOutputStream(Files.newOutputStream(out.toPath()))) {
++                    IOUtils.copy(is, os);
++                }
++            }
++            return;
++        }
+         File tempOut = File.createTempFile(out.getName(), ".part", out.getParentFile());
+         try {
+             try (OutputStream bos2 = new BufferedOutputStream(Files.newOutputStream(tempOut.toPath()))) {
