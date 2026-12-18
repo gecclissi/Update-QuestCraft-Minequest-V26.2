@@ -1,0 +1,19 @@
+    private static boolean initialized;
+
+    public static boolean SDL_Init(int flags) {
+        Bridge.log("SDL_Init 0x" + Integer.toHexString(flags));
+        if (!initialized) {
+            initialized = org.lwjgl.glfw.GLFW.glfwInit();
+            if (!initialized) return Bridge.fail("glfwInit failed");
+        }
+        return true;
+    }
+
+    public static void SDL_Quit() {
+        if (initialized) {
+            org.lwjgl.glfw.GLFW.glfwTerminate();
+            initialized = false;
+        }
+    }
+
+    public static boolean SDL_SetAppMetadataProperty(CharSequence name, CharSequence value) { return true; }

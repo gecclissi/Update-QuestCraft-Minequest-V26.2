@@ -1,0 +1,13 @@
+    public static String SDL_GetClipboardText() {
+        String s = org.lwjgl.glfw.GLFW.glfwGetClipboardString(Bridge.window);
+        return s == null ? "" : s;
+    }
+
+    public static boolean SDL_SetClipboardText(CharSequence text) {
+        org.lwjgl.glfw.GLFW.glfwSetClipboardString(Bridge.window, text == null ? "" : text);
+        return true;
+    }
+
+    public static boolean SDL_SetClipboardText(ByteBuffer text) {
+        return SDL_SetClipboardText(text == null ? "" : MemoryUtil.memUTF8(MemoryUtil.memAddress(text)));
+    }

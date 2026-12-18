@@ -1,0 +1,22 @@
+    public static int SDL_GetKeyFromScancode(int scancode, short modstate, boolean key_event) {
+        return minequest.sdlbridge.Keys.keycode(scancode);
+    }
+
+    public static String SDL_GetKeyName(int key) { return minequest.sdlbridge.Keys.name(key); }
+
+    public static ByteBuffer SDL_GetKeyboardState() { return Bridge.keyboardState; }
+
+    public static short SDL_GetModState() { return (short) Bridge.modState; }
+
+    public static boolean SDL_StartTextInput(long window) { Bridge.textInput = true; return true; }
+
+    public static boolean SDL_StopTextInput(long window) { Bridge.textInput = false; return true; }
+
+    public static boolean SDL_ClearComposition(long window) { return true; }
+
+    public static boolean SDL_SetTextInputArea(long window, SDL_Rect.Buffer rect, int cursor) { return true; }
+
+    /** used by Vivecraft's settings to label keys */
+    public static String SDL_GetScancodeName(int scancode) {
+        return minequest.sdlbridge.Keys.name(minequest.sdlbridge.Keys.keycode(scancode));
+    }

@@ -1,0 +1,5 @@
+    public static boolean SDL_SetHint(CharSequence name, CharSequence value) {
+        Bridge.hints.put(name.toString(), value == null ? null : value.toString());
+        Bridge.log("hint " + name + "=" + value);
+        return true;
+    }

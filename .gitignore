@@ -18,6 +18,7 @@ auth*.json
 
 # ---- Minecraft / runtime binaries (must NOT be redistributed / too large) ----
 *.apk
+*.apk.idsig
 *.aab
 JRE-*.zip
 *.jar            # build outputs & mod jars are fetched at runtime, not committed

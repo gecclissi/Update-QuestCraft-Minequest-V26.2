@@ -70,11 +70,19 @@ fixes on the Quest 3.
 | **Self-contained APK** | The custom Vivecraft 26.x jars ship **inside the APK** (`pojlib/coremods/`), resolved by the `bundled:` scheme — no external host, no local server. |
 | **Curated mods** | Per-version mod lists (`config/mods.json`) for every supported version, VR-friendly and pinned to matching MC versions. |
 | **Menu fix** | `MineQuestMenuFix.cs` in the Unity XR wrapper. |
+| **MC 26.3 / 26.4 / 26.4.1 (in progress)** | 26.3 replaced GLFW with **SDL3**, which Pojlib's Android GLFW cannot provide. Added [`sdl3-bridge/`](sdl3-bridge/) (SDL3 implemented on top of GLFW, loaded by `install/Installer.java`), ported Vivecraft's OpenXR (Quest) branch to 26.3 (`patches/vivecraft-26.3.patch`), and converted Sodium 0.9.4's shaders to GLSL ES (`patch_26x_094.py`). 26.4 / 26.4.1 use the same bridge and Sodium fix plus a port of upstream's unfinished 26.4 Vivecraft (`patches/vivecraft-26.4.patch`). Verified on a PC; **not yet in an APK nor tested on the headset**. |
 
 ## Supported versions
 
-`26.2` · `26.1.2` · `1.21.11` · `1.21.10` · `1.21.8` · `1.21.5` · `1.21.4` · `1.21.1` ·
-`1.20.6` · `1.20.4` · `1.20.1` · `1.19.4` · `1.19.2`
+`26.4.1`\* · `26.4`\* · `26.3`\* · `26.2` · `26.1.2` · `1.21.11` · `1.21.10` · `1.21.8` · `1.21.5` ·
+`1.21.4` · `1.21.1` · `1.20.6` · `1.20.4` · `1.20.1` · `1.19.4` · `1.19.2`
+
+\* 26.3, 26.4 and 26.4.1 are in `config/` with their own VR, Sodium and SDL3-bridge builds and
+ship in **`MineQuest-6.1.0-selfcontained.apk`** (built with `scripts/repack_apk.py` from the 6.0.1
+APK; **not yet tested on the headset**). 6.1.0 is signed with a **new key** (the 6.0.1 key was
+lost): back up `/sdcard/Android/data/com.minequest.app/files` and uninstall 6.0.1 once before
+installing it. 26.4 / 26.4.1 share one Vivecraft build ported from upstream's unfinished 26.4
+branch (VR menu worlds may not work yet).
 
 Per-version mod stack and Java-runtime details in [docs/VERSIONS.md](docs/VERSIONS.md).
 
@@ -117,7 +125,9 @@ Full detail in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 │   └── qcxr-xr-wrapper/                       ← MineQuestMenuFix.cs
 ├── scripts/                                   ← build/deploy helpers (environment-specific paths)
 ├── docs/                                      ← architecture, building, versions, controls, mods, changes
-└── release-assets/                           ← LGPL transparency jars (Vivecraft + Sodium) + checksums
+├── sdl3-bridge/                               ← SDL3-on-GLFW bridge for MC 26.3+ (source, build, PC test)
+├── tools/lwjgl-linkcheck/                     ← checks every LWJGL/SDL call against the Quest's LWJGL
+└── release-assets/                           ← LGPL transparency jars (Vivecraft + Sodium + SDL3 bridge) + checksums
 ```
 
 ## Build it yourself (summary)
@@ -291,11 +301,19 @@ Quest 3.
 | **APK autossuficiente** | Os jars Vivecraft 26.x personalizados vêm **dentro do APK** (`pojlib/coremods/`) e são resolvidos pelo esquema `bundled:` — sem host externo, sem servidor local. |
 | **Mods selecionados** | Listas de mods por versão (`config/mods.json`) para cada versão suportada, VR-friendly e fixadas nas versões de MC correspondentes. |
 | **Correção do menu** | `MineQuestMenuFix.cs` no wrapper Unity XR. |
+| **MC 26.3 / 26.4 / 26.4.1 (em andamento)** | A 26.3 trocou o GLFW pelo **SDL3**, que o GLFW Android do Pojlib não oferece. Adicionada a [`sdl3-bridge/`](sdl3-bridge/) (SDL3 implementado em cima do GLFW, carregado pelo `install/Installer.java`), portado o ramo OpenXR (Quest) do Vivecraft para a 26.3 (`patches/vivecraft-26.3.patch`) e convertidos os shaders do Sodium 0.9.4 para GLSL ES (`patch_26x_094.py`). 26.4 / 26.4.1 usam a mesma ponte e correção do Sodium, mais um port do Vivecraft 26.4 inacabado do upstream (`patches/vivecraft-26.4.patch`). Verificado no PC; **ainda não está num APK nem foi testado no óculos**. |
 
 ## Versões suportadas
 
-`26.2` · `26.1.2` · `1.21.11` · `1.21.10` · `1.21.8` · `1.21.5` · `1.21.4` · `1.21.1` ·
-`1.20.6` · `1.20.4` · `1.20.1` · `1.19.4` · `1.19.2`
+`26.4.1`\* · `26.4`\* · `26.3`\* · `26.2` · `26.1.2` · `1.21.11` · `1.21.10` · `1.21.8` · `1.21.5` ·
+`1.21.4` · `1.21.1` · `1.20.6` · `1.20.4` · `1.20.1` · `1.19.4` · `1.19.2`
+
+\* 26.3, 26.4 e 26.4.1 já estão em `config/` com seus próprios builds de VR, Sodium e ponte SDL3
+e vêm no **`MineQuest-6.1.0-selfcontained.apk`** (montado com `scripts/repack_apk.py` a partir do
+APK 6.0.1; **ainda não testado no óculos**). O 6.1.0 é assinado com uma **chave nova** (a chave do
+6.0.1 se perdeu): faça backup de `/sdcard/Android/data/com.minequest.app/files` e desinstale o
+6.0.1 uma vez antes de instalar. 26.4 / 26.4.1 usam um único build do Vivecraft, portado do ramo 26.4 inacabado do
+upstream (os "menu worlds" do VR podem não funcionar ainda).
 
 Detalhes do stack de mods e do runtime Java por versão em [docs/VERSIONS.md](docs/VERSIONS.md).
 
@@ -338,7 +356,9 @@ Detalhe completo em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 │   └── qcxr-xr-wrapper/                       ← MineQuestMenuFix.cs
 ├── scripts/                                   ← helpers de build/deploy (caminhos do ambiente)
 ├── docs/                                      ← arquitetura, build, versões, controles, mods, changes
-└── release-assets/                           ← jars LGPL de transparência (Vivecraft + Sodium) + checksums
+├── sdl3-bridge/                               ← ponte SDL3-sobre-GLFW para MC 26.3+ (código, build, teste no PC)
+├── tools/lwjgl-linkcheck/                     ← confere cada chamada LWJGL/SDL contra o LWJGL do Quest
+└── release-assets/                           ← jars LGPL de transparência (Vivecraft + Sodium + ponte SDL3) + checksums
 ```
 
 ## Compilar você mesmo (resumo)

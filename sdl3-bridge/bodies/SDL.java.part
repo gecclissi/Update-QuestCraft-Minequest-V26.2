@@ -1,0 +1,10 @@
+    /** There is no native SDL3 behind the bridge; callers only use this to force-load / log it. */
+    private static final SharedLibrary LIBRARY = new SharedLibrary() {
+        @Override public String getName() { return "SDL3 (MineQuest GLFW bridge)"; }
+        @Override public String getPath() { return null; }
+        @Override public long getFunctionAddress(ByteBuffer name) { return MemoryUtil.NULL; }
+        @Override public long address() { return MemoryUtil.NULL; }
+        @Override public void free() {}
+    };
+
+    public static SharedLibrary getLibrary() { return LIBRARY; }

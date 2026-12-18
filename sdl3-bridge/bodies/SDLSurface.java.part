@@ -1,0 +1,15 @@
+    public static SDL_Surface SDL_CreateSurfaceFrom(int width, int height, int format, ByteBuffer pixels, int pitch) {
+        SDL_Surface s = SDL_Surface.calloc();
+        long a = s.address();
+        SDL_Surface.nformat(a, format);
+        SDL_Surface.nw(a, width);
+        SDL_Surface.nh(a, height);
+        SDL_Surface.npitch(a, pitch);
+        if (pixels != null) SDL_Surface.npixels(a, pixels);
+        SDL_Surface.nrefcount(a, 1);
+        return s;
+    }
+
+    public static boolean SDL_AddSurfaceAlternateImage(SDL_Surface surface, SDL_Surface image) { return true; }
+
+    public static void SDL_DestroySurface(SDL_Surface surface) { if (surface != null) surface.free(); }

@@ -1,0 +1,3 @@
+    public static void SDL_free(IntBuffer mem) { if (mem != null) MemoryUtil.nmemFree(MemoryUtil.memAddress0((java.nio.Buffer) mem)); }
+
+    public static void SDL_free(PointerBuffer mem) { if (mem != null) MemoryUtil.nmemFree(mem.address0()); }

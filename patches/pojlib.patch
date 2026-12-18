@@ -27,7 +27,7 @@ index 23c66c0..5370e38 100644
      public static MinecraftInstances.Instance create(Activity activity, MinecraftInstances instances, String instanceName, String userHome, String modLoader, String mrpackFilePath, String imageURL) {
          File mrpackJson = new File(Constants.USER_HOME + "/instances/" + instanceName.toLowerCase(Locale.ROOT).replaceAll(" ", "_") + "/setup/modrinth.index.json");
 diff --git a/src/main/java/pojlib/install/Installer.java b/src/main/java/pojlib/install/Installer.java
-index b7c6118..155932c 100644
+index b7c6118..91b5d0a 100644
 --- a/src/main/java/pojlib/install/Installer.java
 +++ b/src/main/java/pojlib/install/Installer.java
 @@ -31,28 +31,110 @@ import java.util.concurrent.TimeUnit;
@@ -153,6 +153,24 @@ index b7c6118..155932c 100644
      // Will only download client if it is missing, however it will overwrite if sha1 does not match the downloaded client
      // Returns client classpath
      public static CompletableFuture<String> installClient(VersionInfo minecraftVersionInfo, String gameDir) throws IOException {
+@@ -136,6 +218,17 @@ public class Installer {
+ 
+             // Add our GLFW
+             classpath.add(Constants.USER_HOME + "/lwjgl3/lwjgl-glfw-classes.jar");
++            // MineQuest: Minecraft 26.3+ uses SDL3 (org.lwjgl.sdl) instead of GLFW. The SDL3 bridge
++            // (sdl3-bridge/ in the MineQuest repo) implements the SDL3 calls on top of our GLFW.
++            // It only adds org.lwjgl.sdl classes, so older versions never load it. Refreshed from the
++            // APK on every launch so an app update replaces an old copy.
++            File sdlBridge = new File(Constants.USER_HOME + "/lwjgl3/sdl3-bridge.jar");
++            try {
++                DownloadUtils.downloadFile("bundled:pojlib/sdl3-bridge.jar", sdlBridge);
++                classpath.add(sdlBridge.getAbsolutePath());
++            } catch (IOException e) {
++                Logger.getInstance().appendToLog("SDL3 bridge not available (MC 26.3+ will not start): " + e);
++            }
+             // DNS SRV Resolver fix
+             classpath.add(Constants.USER_HOME + "/hacks/ResConfHack.jar");
+ 
 diff --git a/src/main/java/pojlib/util/JREUtils.java b/src/main/java/pojlib/util/JREUtils.java
 index c5b582b..ad21512 100644
 --- a/src/main/java/pojlib/util/JREUtils.java

@@ -7,6 +7,12 @@ review and adjust before running.
   app, and tails the log. Interactive/one-shot.
 - **`auto_deploy_watch.ps1`** — same idea but watches for up to 90 minutes and logs to a file.
 
+- **`repack_apk.py`** — builds a new APK from an existing MineQuest APK without Unity or a Pojlib
+  build: swaps in `config/*.json`, every jar of `release-assets/` (under `pojlib/coremods/`), and
+  merges the SDL3 bridge into `assets/lwjgl/lwjgl-glfw-classes.jar` (which Pojlib already puts on
+  the classpath for every version), then zipaligns and signs with your keystore. Used for
+  `MineQuest-6.1.0-selfcontained.apk` (26.3 / 26.4 / 26.4.1).
+
 ## Before you run them
 
 - Ensure **`adb`** is on your `PATH` (the scripts call `adb` directly), or edit `$adb`.

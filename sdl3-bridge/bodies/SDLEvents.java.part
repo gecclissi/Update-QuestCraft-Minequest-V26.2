@@ -1,0 +1,13 @@
+    public static void SDL_PumpEvents() { Bridge.pump(); }
+
+    public static boolean SDL_PollEvent(SDL_Event event) {
+        return Bridge.poll(event == null ? MemoryUtil.NULL : event.address());
+    }
+
+    public static void SDL_FlushEvents(int minType, int maxType) { Bridge.flush(minType, maxType); }
+
+    public static long SDL_GetWindowFromEvent(SDL_Event event) {
+        // every window-related event stores windowID right after type/reserved/timestamp
+        int id = MemoryUtil.memGetInt(event.address() + SDL_WindowEvent.WINDOWID);
+        return id == Bridge.WINDOW_ID ? Bridge.eventWindow : MemoryUtil.NULL;
+    }

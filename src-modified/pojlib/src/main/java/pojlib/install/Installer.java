@@ -218,6 +218,17 @@ public class Installer {
 
             // Add our GLFW
             classpath.add(Constants.USER_HOME + "/lwjgl3/lwjgl-glfw-classes.jar");
+            // MineQuest: Minecraft 26.3+ uses SDL3 (org.lwjgl.sdl) instead of GLFW. The SDL3 bridge
+            // (sdl3-bridge/ in the MineQuest repo) implements the SDL3 calls on top of our GLFW.
+            // It only adds org.lwjgl.sdl classes, so older versions never load it. Refreshed from the
+            // APK on every launch so an app update replaces an old copy.
+            File sdlBridge = new File(Constants.USER_HOME + "/lwjgl3/sdl3-bridge.jar");
+            try {
+                DownloadUtils.downloadFile("bundled:pojlib/sdl3-bridge.jar", sdlBridge);
+                classpath.add(sdlBridge.getAbsolutePath());
+            } catch (IOException e) {
+                Logger.getInstance().appendToLog("SDL3 bridge not available (MC 26.3+ will not start): " + e);
+            }
             // DNS SRV Resolver fix
             classpath.add(Constants.USER_HOME + "/hacks/ResConfHack.jar");
 

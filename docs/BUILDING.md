@@ -76,11 +76,23 @@ them **inside the APK** and Pojlib extracts them on demand:
 
 1. Copy the jars into Pojlib's Java resources so they land on the classpath (at the APK root):
    ```
+   Pojlib/src/main/resources/pojlib/coremods/vivecraft-26.4-VR.jar      (26.4 and 26.4.1)
+   Pojlib/src/main/resources/pojlib/coremods/vivecraft-26.3-VR.jar
    Pojlib/src/main/resources/pojlib/coremods/vivecraft-26.2-VR.jar
    Pojlib/src/main/resources/pojlib/coremods/vivecraft-26.1.2-VR.jar
+   Pojlib/src/main/resources/pojlib/coremods/sodium-26.4-fixed.jar      (26.4 and 26.4.1)
+   Pojlib/src/main/resources/pojlib/coremods/sodium-26.3-fixed.jar
    Pojlib/src/main/resources/pojlib/coremods/sodium-26.2-fixed.jar
    Pojlib/src/main/resources/pojlib/coremods/sodium-26.1.2-fixed.jar
+   Pojlib/src/main/resources/pojlib/sdl3-bridge.jar          (MC 26.3+, see sdl3-bridge/)
    ```
+   For 26.3 / 26.4: build the SDL3 bridge with `sdl3-bridge/build.sh` (JDK 24+), the Vivecraft jars with
+   `patches/vivecraft-26.3.patch` / `vivecraft-26.4.patch` (see `patches/README.md`), and the Sodium
+   jars with `release-assets/shader-patch-scripts/patch_26x_094.py` from stock Sodium
+   `mc26.3-0.9.4` / `mc26.4-0.9.4`.
+   Before building the APK, check every new mod jar against the Quest's LWJGL + the bridge with
+   `tools/lwjgl-linkcheck/LinkCheck.java --prefix org/lwjgl/sdl/` (a missing SDL member only
+   shows up at run time otherwise).
    (also copy `config/{mods,devmods,supportedVersions}.json` to `Pojlib/src/main/resources/`.)
    Regenerate the fixed Sodium jars from the stock Modrinth jars with
    `release-assets/shader-patch-scripts/patch_262.py` and `patch_2612.py`. Then run

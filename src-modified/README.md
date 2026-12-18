@@ -12,6 +12,8 @@ src-modified/
 │       ├── java/pojlib/
 │       │   ├── APIHandler.java              ← SUPPORTED_VERSIONS → bundled:supportedVersions.json
 │       │   ├── InstanceHandler.java         ← MODS/DEV_MODS → bundled:{mods,devmods}.json
+│       │   ├── install/Installer.java       ← JRE-25 for 26.x + SDL3 bridge on the classpath (26.3+)
+│       │   ├── util/JREUtils.java           ← picks JRE-25 for MC ≥ 26
 │       │   └── util/download/DownloadUtils.java ← NEW bundled: URL scheme (getResourceAsStream)
 │       └── resources/                       ← bundled payload, packaged at the APK root
 │           ├── supportedVersions.json
@@ -24,6 +26,16 @@ src-modified/
 │   │   ├── HapticScheduler.java             ← daemon haptics thread (fixes quit hang)
 │   │   ├── MCOpenXR.java                    ← handheld-camera crash fix
 │   │   └── XRBinding.java                   ← Quest controller bindings (hardcoded on 1.3.8)
+│   ├── 26.4/                                ← the 26.3 port merged with upstream Multiloader-26.4
+│   │   │                                      (patch base 2c259da8); same 5 files, one jar for 26.4.x
+│   │   └── …
+│   ├── 26.3/                                ← openxr branch (13eafae) + MineQuest fixes, merged with
+│   │   │                                      upstream Multiloader-26.3 (patch base: tag 26.3-1.3.19)
+│   │   ├── DeviceCompat.java               ← + PC OpenXR binding now reads native handles via SDL3
+│   │   ├── HapticScheduler.java
+│   │   ├── MCOpenXR.java
+│   │   ├── OpenXRStereoRenderer.java       ← + 26.3 RenderPass API (setUniform)
+│   │   └── XRBinding.java
 │   └── 26.2/                                ← built on base 13eafae (newer split-render branch)
 │       ├── DeviceCompat.java               ← OpenXR right-eye / swapchain fix
 │       ├── HapticScheduler.java            ← daemon haptics thread (fixes quit hang)

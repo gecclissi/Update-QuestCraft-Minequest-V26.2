@@ -1,0 +1,1 @@
+    public static String SDL_GetError() { return Bridge.getError(); }

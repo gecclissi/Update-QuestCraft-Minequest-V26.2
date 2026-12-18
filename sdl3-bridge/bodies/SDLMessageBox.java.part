@@ -1,0 +1,18 @@
+    public static boolean SDL_ShowMessageBox(SDL_MessageBoxData data, IntBuffer buttonid) {
+        System.err.println("[SDL-bridge] message box: " + data.titleString() + " - " + data.messageString());
+        SDL_MessageBoxButtonData.Buffer buttons = data.buttons();
+        int chosen = -1;
+        if (buttons != null) {
+            for (int i = 0; i < buttons.remaining(); i++) {
+                SDL_MessageBoxButtonData b = buttons.get(i);
+                if (chosen == -1 || (b.flags() & SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT) != 0) chosen = b.buttonID();
+            }
+        }
+        if (buttonid != null) buttonid.put(buttonid.position(), chosen);
+        return true;
+    }
+
+    public static boolean SDL_ShowSimpleMessageBox(int flags, CharSequence title, CharSequence message, long window) {
+        System.err.println("[SDL-bridge] message box: " + title + " - " + message);
+        return true;
+    }

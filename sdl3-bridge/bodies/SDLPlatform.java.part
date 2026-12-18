@@ -1,0 +1,6 @@
+    public static String SDL_GetPlatform() {
+        String os = System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT);
+        if (os.contains("win")) return "Windows";
+        if (os.contains("mac")) return "macOS";
+        return "Linux";
+    }

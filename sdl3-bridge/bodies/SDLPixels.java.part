@@ -1,0 +1,1 @@
+    public static SDL_PixelFormatDetails SDL_GetPixelFormatDetails(int format) { return Bridge.formatDetails(format); }

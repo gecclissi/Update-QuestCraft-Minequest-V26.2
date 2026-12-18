@@ -1,0 +1,72 @@
+    private static final java.util.Map<Integer, Long> CURSORS = new java.util.HashMap<>();
+
+    public static long SDL_CreateSystemCursor(int id) {
+        int shape = switch (id) {
+            case SDL_SYSTEM_CURSOR_TEXT -> org.lwjgl.glfw.GLFW.GLFW_IBEAM_CURSOR;
+            case SDL_SYSTEM_CURSOR_CROSSHAIR -> org.lwjgl.glfw.GLFW.GLFW_CROSSHAIR_CURSOR;
+            case SDL_SYSTEM_CURSOR_POINTER -> org.lwjgl.glfw.GLFW.GLFW_HAND_CURSOR;
+            case SDL_SYSTEM_CURSOR_EW_RESIZE -> org.lwjgl.glfw.GLFW.GLFW_HRESIZE_CURSOR;
+            case SDL_SYSTEM_CURSOR_NS_RESIZE -> org.lwjgl.glfw.GLFW.GLFW_VRESIZE_CURSOR;
+            default -> org.lwjgl.glfw.GLFW.GLFW_ARROW_CURSOR;
+        };
+        return CURSORS.computeIfAbsent(id, k -> {
+            long c = org.lwjgl.glfw.GLFW.glfwCreateStandardCursor(shape);
+            return c != MemoryUtil.NULL ? c : Bridge.DEFAULT_CURSOR;
+        });
+    }
+
+    public static long SDL_GetDefaultCursor() { return Bridge.DEFAULT_CURSOR; }
+
+    public static boolean SDL_SetCursor(long cursor) {
+        if (Bridge.window != MemoryUtil.NULL)
+            org.lwjgl.glfw.GLFW.glfwSetCursor(Bridge.window, cursor == Bridge.DEFAULT_CURSOR ? MemoryUtil.NULL : cursor);
+        return true;
+    }
+
+    public static int SDL_GetMouseState(FloatBuffer x, FloatBuffer y) {
+        if (x != null) x.put(x.position(), (float) Bridge.mouseX);
+        if (y != null) y.put(y.position(), (float) Bridge.mouseY);
+        return Bridge.buttonMask;
+    }
+
+    public static int SDL_GetGlobalMouseState(FloatBuffer x, FloatBuffer y) {
+        int[] wx = {0}, wy = {0};
+        if (Bridge.window != MemoryUtil.NULL) org.lwjgl.glfw.GLFW.glfwGetWindowPos(Bridge.window, wx, wy);
+        if (x != null) x.put(x.position(), (float) (Bridge.mouseX + wx[0]));
+        if (y != null) y.put(y.position(), (float) (Bridge.mouseY + wy[0]));
+        return Bridge.buttonMask;
+    }
+
+    public static boolean SDL_SetWindowRelativeMouseMode(long window, boolean enabled) {
+        window = Bridge.real(window);
+        Bridge.relativeMouse = enabled;
+        org.lwjgl.glfw.GLFW.glfwSetInputMode(window, org.lwjgl.glfw.GLFW.GLFW_CURSOR,
+            enabled ? org.lwjgl.glfw.GLFW.GLFW_CURSOR_DISABLED : org.lwjgl.glfw.GLFW.GLFW_CURSOR_NORMAL);
+        return true;
+    }
+
+    public static void SDL_WarpMouseInWindow(long window, float x, float y) {
+        window = Bridge.real(window);
+        org.lwjgl.glfw.GLFW.glfwSetCursorPos(window, x, y);
+        Bridge.mouseX = x;
+        Bridge.mouseY = y;
+    }
+
+    public static boolean SDL_ShowCursor() {
+        if (Bridge.window != MemoryUtil.NULL && !Bridge.relativeMouse)
+            org.lwjgl.glfw.GLFW.glfwSetInputMode(Bridge.window, org.lwjgl.glfw.GLFW.GLFW_CURSOR, org.lwjgl.glfw.GLFW.GLFW_CURSOR_NORMAL);
+        return true;
+    }
+
+    public static boolean SDL_HideCursor() {
+        if (Bridge.window != MemoryUtil.NULL && !Bridge.relativeMouse)
+            org.lwjgl.glfw.GLFW.glfwSetInputMode(Bridge.window, org.lwjgl.glfw.GLFW.GLFW_CURSOR, org.lwjgl.glfw.GLFW.GLFW_CURSOR_HIDDEN);
+        return true;
+    }
+
+    // computed in the official class' static initializer (SDL_BUTTON_MASK), so not copied by GenSkeletons
+    public static final int SDL_BUTTON_LMASK = 1 << (SDL_BUTTON_LEFT - 1);
+    public static final int SDL_BUTTON_MMASK = 1 << (SDL_BUTTON_MIDDLE - 1);
+    public static final int SDL_BUTTON_RMASK = 1 << (SDL_BUTTON_RIGHT - 1);
+    public static final int SDL_BUTTON_X1MASK = 1 << (SDL_BUTTON_X1 - 1);
+    public static final int SDL_BUTTON_X2MASK = 1 << (SDL_BUTTON_X2 - 1);

@@ -1,6 +1,207 @@
 {
     "versions": [
         {
+            "name": "26.4.1",
+            "coreMods": [
+                {
+                    "slug": "Vivecraft",
+                    "version": "26.4-1.3.19-a1-fabric-VR",
+                    "download_link": "bundled:pojlib/coremods/vivecraft-26.4-VR.jar"
+                },
+                {
+                    "slug": "Fabric-API",
+                    "version": "0.170.0+26.4.1",
+                    "download_link": "https://cdn.modrinth.com/data/P7dR8mSH/versions/ePTbzLyF/fabric-api-0.170.0%2B26.4.1.jar"
+                }
+            ],
+            "defaultMods": [
+                {
+                    "slug": "Sodium",
+                    "version": "mc26.4-0.9.4-fabric",
+                    "download_link": "https://cdn.modrinth.com/data/AANobbMI/versions/Q5eO2uNw/sodium-fabric-0.9.4%2Bmc26.4.jar"
+                },
+                {
+                    "slug": "Cloth-Config",
+                    "version": "26.4.173+fabric",
+                    "download_link": "https://cdn.modrinth.com/data/9s6osm5g/versions/FFM7lJli/cloth-config-fabric-26.4.173.jar"
+                },
+                {
+                    "slug": "Fabric-Language-Kotlin",
+                    "version": "1.14.4+kotlin.2.5.0",
+                    "download_link": "https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar"
+                },
+                {
+                    "slug": "Server-Core",
+                    "version": "1.6.0+26.4",
+                    "download_link": "https://cdn.modrinth.com/data/4WWQxlQP/versions/2ZZwxbRN/servercore-fabric-1.6.0%2B26.4.jar"
+                },
+                {
+                    "slug": "ImmediatelyFast",
+                    "version": "1.18.0+26.4-fabric",
+                    "download_link": "https://cdn.modrinth.com/data/5ZwdcRci/versions/VMPIPJjH/ImmediatelyFast-Fabric-1.18.0%2B26.4.jar"
+                },
+                {
+                    "slug": "Simple-Voice-Chat",
+                    "version": "fabric-2.6.28+26.4.1",
+                    "download_link": "https://cdn.modrinth.com/data/9eGKb6K1/versions/yAnufIxa/voicechat-fabric-2.6.28%2B26.4.1.jar"
+                },
+                {
+                    "slug": "Lithium",
+                    "version": "mc26.4-0.27.1-fabric",
+                    "download_link": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/8yeb3Imo/lithium-fabric-0.27.1%2Bmc26.4.jar"
+                },
+                {
+                    "slug": "EntityCulling",
+                    "version": "1.12.3",
+                    "download_link": "https://cdn.modrinth.com/data/NNAgCjsB/versions/kPeEL9g4/entityculling-fabric-1.12.3-mc26.4.jar"
+                },
+                {
+                    "slug": "Ferrite-Core",
+                    "version": "9.0.0-fabric",
+                    "download_link": "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar"
+                },
+                {
+                    "slug": "Krypton",
+                    "version": "0.3.3",
+                    "download_link": "https://cdn.modrinth.com/data/fQEb0iXm/versions/2nI9XGAq/krypton-0.3.3.jar"
+                }
+            ]
+        },
+        {
+            "name": "26.4",
+            "coreMods": [
+                {
+                    "slug": "Vivecraft",
+                    "version": "26.4-1.3.19-a1-fabric-VR",
+                    "download_link": "bundled:pojlib/coremods/vivecraft-26.4-VR.jar"
+                },
+                {
+                    "slug": "Fabric-API",
+                    "version": "0.170.0+26.4.1",
+                    "download_link": "https://cdn.modrinth.com/data/P7dR8mSH/versions/ePTbzLyF/fabric-api-0.170.0%2B26.4.1.jar"
+                }
+            ],
+            "defaultMods": [
+                {
+                    "slug": "Sodium",
+                    "version": "mc26.4-0.9.4-fabric",
+                    "download_link": "https://cdn.modrinth.com/data/AANobbMI/versions/Q5eO2uNw/sodium-fabric-0.9.4%2Bmc26.4.jar"
+                },
+                {
+                    "slug": "Cloth-Config",
+                    "version": "26.4.173+fabric",
+                    "download_link": "https://cdn.modrinth.com/data/9s6osm5g/versions/FFM7lJli/cloth-config-fabric-26.4.173.jar"
+                },
+                {
+                    "slug": "Fabric-Language-Kotlin",
+                    "version": "1.14.4+kotlin.2.5.0",
+                    "download_link": "https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar"
+                },
+                {
+                    "slug": "Server-Core",
+                    "version": "1.6.0+26.4",
+                    "download_link": "https://cdn.modrinth.com/data/4WWQxlQP/versions/2ZZwxbRN/servercore-fabric-1.6.0%2B26.4.jar"
+                },
+                {
+                    "slug": "ImmediatelyFast",
+                    "version": "1.18.0+26.4-fabric",
+                    "download_link": "https://cdn.modrinth.com/data/5ZwdcRci/versions/VMPIPJjH/ImmediatelyFast-Fabric-1.18.0%2B26.4.jar"
+                },
+                {
+                    "slug": "Simple-Voice-Chat",
+                    "version": "fabric-2.6.28+26.4.1",
+                    "download_link": "https://cdn.modrinth.com/data/9eGKb6K1/versions/yAnufIxa/voicechat-fabric-2.6.28%2B26.4.1.jar"
+                },
+                {
+                    "slug": "Lithium",
+                    "version": "mc26.4-0.27.1-fabric",
+                    "download_link": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/8yeb3Imo/lithium-fabric-0.27.1%2Bmc26.4.jar"
+                },
+                {
+                    "slug": "EntityCulling",
+                    "version": "1.12.3",
+                    "download_link": "https://cdn.modrinth.com/data/NNAgCjsB/versions/kPeEL9g4/entityculling-fabric-1.12.3-mc26.4.jar"
+                },
+                {
+                    "slug": "Ferrite-Core",
+                    "version": "9.0.0-fabric",
+                    "download_link": "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar"
+                },
+                {
+                    "slug": "Krypton",
+                    "version": "0.3.3",
+                    "download_link": "https://cdn.modrinth.com/data/fQEb0iXm/versions/2nI9XGAq/krypton-0.3.3.jar"
+                }
+            ]
+        },
+        {
+            "name": "26.3",
+            "coreMods": [
+                {
+                    "slug": "Vivecraft",
+                    "version": "26.3-1.3.19-fabric-VR",
+                    "download_link": "bundled:pojlib/coremods/vivecraft-26.3-VR.jar"
+                },
+                {
+                    "slug": "Fabric-API",
+                    "version": "0.170.0+26.3",
+                    "download_link": "https://cdn.modrinth.com/data/P7dR8mSH/versions/uim1dISX/fabric-api-0.170.0%2B26.3.jar"
+                }
+            ],
+            "defaultMods": [
+                {
+                    "slug": "Sodium",
+                    "version": "mc26.3-0.9.4-fabric",
+                    "download_link": "https://cdn.modrinth.com/data/AANobbMI/versions/WpLMZKBh/sodium-fabric-0.9.4%2Bmc26.3.jar"
+                },
+                {
+                    "slug": "Cloth-Config",
+                    "version": "26.3.172+fabric",
+                    "download_link": "https://cdn.modrinth.com/data/9s6osm5g/versions/vlfDgGDj/cloth-config-fabric-26.3.172.jar"
+                },
+                {
+                    "slug": "Fabric-Language-Kotlin",
+                    "version": "1.14.4+kotlin.2.5.0",
+                    "download_link": "https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar"
+                },
+                {
+                    "slug": "Server-Core",
+                    "version": "1.5.21+26.3",
+                    "download_link": "https://cdn.modrinth.com/data/4WWQxlQP/versions/YNdFPSov/servercore-fabric-1.5.21%2B26.3.jar"
+                },
+                {
+                    "slug": "ImmediatelyFast",
+                    "version": "1.17.2+26.3-fabric",
+                    "download_link": "https://cdn.modrinth.com/data/5ZwdcRci/versions/T5V2fmpY/ImmediatelyFast-Fabric-1.17.2%2B26.3.jar"
+                },
+                {
+                    "slug": "Simple-Voice-Chat",
+                    "version": "fabric-2.6.28+26.3",
+                    "download_link": "https://cdn.modrinth.com/data/9eGKb6K1/versions/6mgv79ZZ/voicechat-fabric-2.6.28%2B26.3.jar"
+                },
+                {
+                    "slug": "Lithium",
+                    "version": "mc26.3-0.26.6-fabric",
+                    "download_link": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/W9og9eYF/lithium-fabric-0.26.6%2Bmc26.3.jar"
+                },
+                {
+                    "slug": "EntityCulling",
+                    "version": "1.12.3",
+                    "download_link": "https://cdn.modrinth.com/data/NNAgCjsB/versions/GhNW7PQ9/entityculling-fabric-1.12.3-mc26.3.jar"
+                },
+                {
+                    "slug": "Ferrite-Core",
+                    "version": "9.0.0-fabric",
+                    "download_link": "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar"
+                },
+                {
+                    "slug": "Krypton",
+                    "version": "0.3.2",
+                    "download_link": "https://cdn.modrinth.com/data/fQEb0iXm/versions/UugdIYJw/krypton-0.3.2.jar"
+                }
+            ]
+        },
+        {
             "name": "26.2",
             "coreMods": [
                 {

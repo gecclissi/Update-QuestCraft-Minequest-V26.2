@@ -1,0 +1,3 @@
+    public static boolean SDL_OpenURL(CharSequence url) {
+        return Bridge.fail("SDL_OpenURL not supported by the MineQuest bridge: " + url);
+    }

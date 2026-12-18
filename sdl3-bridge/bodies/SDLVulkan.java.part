@@ -1,0 +1,23 @@
+    // MineQuest renders through OpenGL ES (MobileGlues): Vulkan is reported as unavailable.
+    public static boolean SDL_Vulkan_LoadLibrary(CharSequence path) {
+        return Bridge.fail("Vulkan is not available through the MineQuest SDL bridge");
+    }
+
+    public static void SDL_Vulkan_UnloadLibrary() {}
+
+    public static long SDL_Vulkan_GetVkGetInstanceProcAddr() { return MemoryUtil.NULL; }
+
+    public static PointerBuffer SDL_Vulkan_GetInstanceExtensions() {
+        Bridge.fail("Vulkan is not available through the MineQuest SDL bridge");
+        return null;
+    }
+
+    public static boolean SDL_Vulkan_CreateSurface(long window, org.lwjgl.vulkan.VkInstance instance,
+                                                   org.lwjgl.vulkan.VkAllocationCallbacks allocator, LongBuffer surface) {
+        return Bridge.fail("Vulkan is not available through the MineQuest SDL bridge");
+    }
+
+    public static boolean SDL_Vulkan_GetPresentationSupport(org.lwjgl.vulkan.VkInstance instance,
+                                                            org.lwjgl.vulkan.VkPhysicalDevice device, int queueFamilyIndex) {
+        return false;
+    }

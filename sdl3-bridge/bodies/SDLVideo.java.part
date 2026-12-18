@@ -1,0 +1,401 @@
+    // ------------------------------------------------------------------ OpenGL attributes / context
+
+    public static boolean SDL_GL_SetAttribute(int attr, int value) {
+        Bridge.glAttribs.put(attr, value);
+        return true;
+    }
+
+    public static boolean SDL_GL_GetAttribute(int attr, IntBuffer value) {
+        int v;
+        long w = Bridge.window;
+        if (w != MemoryUtil.NULL && attr == SDL_GL_CONTEXT_MAJOR_VERSION) {
+            v = org.lwjgl.glfw.GLFW.glfwGetWindowAttrib(w, org.lwjgl.glfw.GLFW.GLFW_CONTEXT_VERSION_MAJOR);
+        } else if (w != MemoryUtil.NULL && attr == SDL_GL_CONTEXT_MINOR_VERSION) {
+            v = org.lwjgl.glfw.GLFW.glfwGetWindowAttrib(w, org.lwjgl.glfw.GLFW.GLFW_CONTEXT_VERSION_MINOR);
+        } else {
+            Integer s = Bridge.glAttribs.get(attr);
+            v = s != null ? s : defaultAttrib(attr);
+        }
+        value.put(value.position(), v);
+        return true;
+    }
+
+    private static int defaultAttrib(int attr) {
+        return switch (attr) {
+            case SDL_GL_RED_SIZE, SDL_GL_GREEN_SIZE, SDL_GL_BLUE_SIZE, SDL_GL_ALPHA_SIZE -> 8;
+            case SDL_GL_DEPTH_SIZE -> 24;
+            case SDL_GL_STENCIL_SIZE -> 8;
+            case SDL_GL_DOUBLEBUFFER -> 1;
+            default -> 0;
+        };
+    }
+
+    /** SDL loads the GL library itself and resolves functions with or without a context: see Bridge.loadGL. */
+    public static boolean SDL_GL_LoadLibrary(CharSequence path) {
+        return Bridge.loadGL(path == null ? null : path.toString());
+    }
+
+    public static long SDL_GL_GetProcAddress(CharSequence proc) { return Bridge.glProc(proc); }
+
+    public static boolean SDL_GL_LoadLibrary(ByteBuffer path) {
+        return SDL_GL_LoadLibrary(path == null ? null : MemoryUtil.memUTF8(MemoryUtil.memAddress(path)));
+    }
+
+    public static long SDL_GL_GetProcAddress(ByteBuffer proc) {
+        return SDL_GL_GetProcAddress(MemoryUtil.memUTF8(MemoryUtil.memAddress(proc)));
+    }
+
+    public static void SDL_GL_UnloadLibrary() {}
+
+    public static long SDL_GL_CreateContext(long window) {
+        Bridge.log("SDL_GL_CreateContext window=0x" + Long.toHexString(window));
+        long real = Bridge.real(window);
+        org.lwjgl.glfw.GLFW.glfwMakeContextCurrent(real);
+        return real; // the single real window's context is the one SDL_GLContext
+    }
+
+    public static boolean SDL_GL_MakeCurrent(long window, long context) {
+        Bridge.log("SDL_GL_MakeCurrent window=0x" + Long.toHexString(window) + " ctx=0x" + Long.toHexString(context));
+        org.lwjgl.glfw.GLFW.glfwMakeContextCurrent(context == MemoryUtil.NULL ? MemoryUtil.NULL : Bridge.window);
+        return true;
+    }
+
+    public static boolean SDL_GL_DestroyContext(long context) {
+        Bridge.log("SDL_GL_DestroyContext ctx=0x" + Long.toHexString(context));
+        return true;
+    }
+
+    private static int swapInterval;
+
+    public static boolean SDL_GL_SetSwapInterval(int interval) {
+        // SDL: -1 = adaptive vsync; GLFW has no flag for it, so use regular vsync
+        org.lwjgl.glfw.GLFW.glfwSwapInterval(interval < 0 ? 1 : interval);
+        swapInterval = interval;
+        return true;
+    }
+
+    /** used by Sodium Extra's vsync option */
+    public static boolean SDL_GL_GetSwapInterval(IntBuffer interval) {
+        interval.put(interval.position(), swapInterval);
+        return true;
+    }
+
+    /** the bridge's GL context handle is the real window that owns it (see SDL_GL_CreateContext) */
+    public static long SDL_GL_GetCurrentContext() {
+        return org.lwjgl.glfw.GLFW.glfwGetCurrentContext();
+    }
+
+    private static int swaps;
+
+    public static boolean SDL_GL_SwapWindow(long window) {
+        if (swaps++ < 3) Bridge.log("SDL_GL_SwapWindow window=0x" + Long.toHexString(window)
+            + " current=0x" + Long.toHexString(org.lwjgl.glfw.GLFW.glfwGetCurrentContext()));
+        org.lwjgl.glfw.GLFW.glfwSwapBuffers(Bridge.real(window));
+        return true;
+    }
+
+    // ------------------------------------------------------------------ window
+
+    private static int attr(int sdl, int def) {
+        Integer v = Bridge.glAttribs.get(sdl);
+        return v != null ? v : def;
+    }
+
+    public static long SDL_CreateWindow(CharSequence title, int w, int h, long flags) {
+        Bridge.log("SDL_CreateWindow " + w + "x" + h + " flags=0x" + Long.toHexString(flags) + " gl=" + Bridge.glAttribs);
+        if (Bridge.window != MemoryUtil.NULL) {
+            // a real window (and its GL context) already exists: this SDL window is an alias of it
+            long alias = Bridge.newAlias(flags, w, h, title);
+            if ((flags & SDL_WINDOW_HIDDEN) == 0) {
+                Bridge.showAlias(alias);
+                if ((flags & SDL_WINDOW_FULLSCREEN) != 0) SDL_SetWindowFullscreen(alias, true);
+            }
+            Bridge.log("  -> alias 0x" + Long.toHexString(alias) + " of window 0x" + Long.toHexString(Bridge.window));
+            return alias;
+        }
+        org.lwjgl.glfw.GLFW.glfwDefaultWindowHints();
+        if ((flags & SDL_WINDOW_VULKAN) != 0) {
+            org.lwjgl.glfw.GLFW.glfwWindowHint(org.lwjgl.glfw.GLFW.GLFW_CLIENT_API, org.lwjgl.glfw.GLFW.GLFW_NO_API);
+        } else {
+            int profile = attr(SDL_GL_CONTEXT_PROFILE_MASK, 0);
+            if ((profile & SDL_GL_CONTEXT_PROFILE_ES) != 0) {
+                org.lwjgl.glfw.GLFW.glfwWindowHint(org.lwjgl.glfw.GLFW.GLFW_CLIENT_API, org.lwjgl.glfw.GLFW.GLFW_OPENGL_ES_API);
+            } else {
+                org.lwjgl.glfw.GLFW.glfwWindowHint(org.lwjgl.glfw.GLFW.GLFW_CLIENT_API, org.lwjgl.glfw.GLFW.GLFW_OPENGL_API);
+                if ((profile & SDL_GL_CONTEXT_PROFILE_CORE) != 0)
+                    org.lwjgl.glfw.GLFW.glfwWindowHint(org.lwjgl.glfw.GLFW.GLFW_OPENGL_PROFILE, org.lwjgl.glfw.GLFW.GLFW_OPENGL_CORE_PROFILE);
+                else if ((profile & SDL_GL_CONTEXT_PROFILE_COMPATIBILITY) != 0)
+                    org.lwjgl.glfw.GLFW.glfwWindowHint(org.lwjgl.glfw.GLFW.GLFW_OPENGL_PROFILE, org.lwjgl.glfw.GLFW.GLFW_OPENGL_COMPAT_PROFILE);
+            }
+            int major = attr(SDL_GL_CONTEXT_MAJOR_VERSION, 0), minor = attr(SDL_GL_CONTEXT_MINOR_VERSION, 0);
+            if (major > 0) {
+                org.lwjgl.glfw.GLFW.glfwWindowHint(org.lwjgl.glfw.GLFW.GLFW_CONTEXT_VERSION_MAJOR, major);
+                org.lwjgl.glfw.GLFW.glfwWindowHint(org.lwjgl.glfw.GLFW.GLFW_CONTEXT_VERSION_MINOR, minor);
+            }
+            int ctxFlags = attr(SDL_GL_CONTEXT_FLAGS, 0);
+            if ((ctxFlags & SDL_GL_CONTEXT_FORWARD_COMPATIBLE_FLAG) != 0)
+                org.lwjgl.glfw.GLFW.glfwWindowHint(org.lwjgl.glfw.GLFW.GLFW_OPENGL_FORWARD_COMPAT, org.lwjgl.glfw.GLFW.GLFW_TRUE);
+            if ((ctxFlags & SDL_GL_CONTEXT_DEBUG_FLAG) != 0)
+                org.lwjgl.glfw.GLFW.glfwWindowHint(org.lwjgl.glfw.GLFW.GLFW_OPENGL_DEBUG_CONTEXT, org.lwjgl.glfw.GLFW.GLFW_TRUE);
+            org.lwjgl.glfw.GLFW.glfwWindowHint(org.lwjgl.glfw.GLFW.GLFW_DEPTH_BITS, attr(SDL_GL_DEPTH_SIZE, 24));
+            org.lwjgl.glfw.GLFW.glfwWindowHint(org.lwjgl.glfw.GLFW.GLFW_STENCIL_BITS, attr(SDL_GL_STENCIL_SIZE, 8));
+        }
+        org.lwjgl.glfw.GLFW.glfwWindowHint(org.lwjgl.glfw.GLFW.GLFW_VISIBLE, (flags & SDL_WINDOW_HIDDEN) != 0 ? 0 : 1);
+        org.lwjgl.glfw.GLFW.glfwWindowHint(org.lwjgl.glfw.GLFW.GLFW_RESIZABLE, (flags & SDL_WINDOW_RESIZABLE) != 0 ? 1 : 0);
+        org.lwjgl.glfw.GLFW.glfwWindowHint(org.lwjgl.glfw.GLFW.GLFW_DECORATED, (flags & SDL_WINDOW_BORDERLESS) != 0 ? 0 : 1);
+        org.lwjgl.glfw.GLFW.glfwWindowHint(org.lwjgl.glfw.GLFW.GLFW_MAXIMIZED, (flags & SDL_WINDOW_MAXIMIZED) != 0 ? 1 : 0);
+
+        boolean fs = (flags & SDL_WINDOW_FULLSCREEN) != 0;
+        long monitor = fs ? Bridge.monitor() : MemoryUtil.NULL;
+        long win = org.lwjgl.glfw.GLFW.glfwCreateWindow(w, h, title == null ? "" : title, monitor, MemoryUtil.NULL);
+        if (win == MemoryUtil.NULL) {
+            Bridge.fail("glfwCreateWindow failed");
+            return MemoryUtil.NULL;
+        }
+        Bridge.log("  -> window 0x" + Long.toHexString(win));
+        Bridge.window = win;
+        Bridge.fullscreen = fs && monitor != MemoryUtil.NULL;
+        Bridge.windowedW = w;
+        Bridge.windowedH = h;
+        Bridge.installCallbacks(win);
+        double[] cx = {0}, cy = {0};
+        org.lwjgl.glfw.GLFW.glfwGetCursorPos(win, cx, cy);
+        Bridge.mouseX = cx[0];
+        Bridge.mouseY = cy[0];
+        return Bridge.newAlias(flags, w, h, title);
+    }
+
+    public static void SDL_DestroyWindow(long window) {
+        Bridge.log("SDL_DestroyWindow 0x" + Long.toHexString(window));
+        if (!Bridge.aliases.containsKey(window)) return;
+        if (Bridge.removeAlias(window) && Bridge.window != MemoryUtil.NULL) {
+            org.lwjgl.glfw.GLFW.glfwDestroyWindow(Bridge.window);
+            Bridge.window = MemoryUtil.NULL;
+        }
+    }
+
+    public static boolean SDL_ShowWindow(long window) {
+        Bridge.log("SDL_ShowWindow 0x" + Long.toHexString(window));
+        if (Bridge.aliases.containsKey(window)) Bridge.showAlias(window);
+        else org.lwjgl.glfw.GLFW.glfwShowWindow(window);
+        return true;
+    }
+
+    /** only used by the Direct3D 12 surface on Windows; no properties are exposed */
+    public static int SDL_GetWindowProperties(long window) { return 0; }
+
+    public static boolean SDL_SyncWindow(long window) {
+        window = Bridge.real(window); return true; }
+
+    public static long SDL_GetWindowFlags(long window) {
+        window = Bridge.real(window);
+        long f = SDL_WINDOW_OPENGL;
+        if (window == MemoryUtil.NULL) return 0;
+        if (org.lwjgl.glfw.GLFW.glfwGetWindowAttrib(window, org.lwjgl.glfw.GLFW.GLFW_VISIBLE) == 0) f |= SDL_WINDOW_HIDDEN;
+        if (org.lwjgl.glfw.GLFW.glfwGetWindowAttrib(window, org.lwjgl.glfw.GLFW.GLFW_FOCUSED) != 0) f |= SDL_WINDOW_INPUT_FOCUS | SDL_WINDOW_MOUSE_FOCUS;
+        if (org.lwjgl.glfw.GLFW.glfwGetWindowAttrib(window, org.lwjgl.glfw.GLFW.GLFW_ICONIFIED) != 0) f |= SDL_WINDOW_MINIMIZED;
+        if (org.lwjgl.glfw.GLFW.glfwGetWindowAttrib(window, org.lwjgl.glfw.GLFW.GLFW_MAXIMIZED) != 0) f |= SDL_WINDOW_MAXIMIZED;
+        if (org.lwjgl.glfw.GLFW.glfwGetWindowAttrib(window, org.lwjgl.glfw.GLFW.GLFW_RESIZABLE) != 0) f |= SDL_WINDOW_RESIZABLE;
+        if (org.lwjgl.glfw.GLFW.glfwGetWindowAttrib(window, org.lwjgl.glfw.GLFW.GLFW_DECORATED) == 0) f |= SDL_WINDOW_BORDERLESS;
+        if (Bridge.fullscreen) f |= SDL_WINDOW_FULLSCREEN;
+        if (Bridge.relativeMouse) f |= SDL_WINDOW_MOUSE_RELATIVE_MODE;
+        return f;
+    }
+
+    public static boolean SDL_SetWindowTitle(long window, CharSequence title) {
+        window = Bridge.real(window);
+        org.lwjgl.glfw.GLFW.glfwSetWindowTitle(window, title == null ? "" : title);
+        return true;
+    }
+
+    public static boolean SDL_SetWindowIcon(long window, SDL_Surface icon) {
+        window = Bridge.real(window); return true; }
+
+    public static boolean SDL_SetWindowPosition(long window, int x, int y) {
+        window = Bridge.real(window);
+        // SDL_WINDOWPOS_UNDEFINED / CENTERED carry a mask in the high bits: leave placement to the platform
+        if ((x & 0xFFFF0000) == 0x1FFF0000 || (x & 0xFFFF0000) == 0x2FFF0000) return true;
+        org.lwjgl.glfw.GLFW.glfwSetWindowPos(window, x, y);
+        return true;
+    }
+
+    public static boolean SDL_GetWindowPosition(long window, IntBuffer x, IntBuffer y) {
+        window = Bridge.real(window);
+        int[] px = {0}, py = {0};
+        org.lwjgl.glfw.GLFW.glfwGetWindowPos(window, px, py);
+        if (x != null) x.put(x.position(), px[0]);
+        if (y != null) y.put(y.position(), py[0]);
+        return true;
+    }
+
+    public static boolean SDL_SetWindowSize(long window, int w, int h) {
+        window = Bridge.real(window);
+        org.lwjgl.glfw.GLFW.glfwSetWindowSize(window, w, h);
+        return true;
+    }
+
+    public static boolean SDL_GetWindowSizeInPixels(long window, IntBuffer w, IntBuffer h) {
+        window = Bridge.real(window);
+        int[] pw = {0}, ph = {0};
+        org.lwjgl.glfw.GLFW.glfwGetFramebufferSize(window, pw, ph);
+        if (w != null) w.put(w.position(), pw[0]);
+        if (h != null) h.put(h.position(), ph[0]);
+        return true;
+    }
+
+    public static float SDL_GetWindowPixelDensity(long window) {
+        window = Bridge.real(window);
+        int[] ww = {0}, wh = {0}, fw = {0}, fh = {0};
+        org.lwjgl.glfw.GLFW.glfwGetWindowSize(window, ww, wh);
+        org.lwjgl.glfw.GLFW.glfwGetFramebufferSize(window, fw, fh);
+        return ww[0] > 0 && fw[0] > 0 ? (float) fw[0] / ww[0] : 1f;
+    }
+
+    public static boolean SDL_SetWindowMinimumSize(long window, int w, int h) {
+        window = Bridge.real(window);
+        Bridge.minW = w > 0 ? w : org.lwjgl.glfw.GLFW.GLFW_DONT_CARE;
+        Bridge.minH = h > 0 ? h : org.lwjgl.glfw.GLFW.GLFW_DONT_CARE;
+        org.lwjgl.glfw.GLFW.glfwSetWindowSizeLimits(window, Bridge.minW, Bridge.minH, Bridge.maxW, Bridge.maxH);
+        return true;
+    }
+
+    public static boolean SDL_SetWindowMaximumSize(long window, int w, int h) {
+        window = Bridge.real(window);
+        Bridge.maxW = w > 0 ? w : org.lwjgl.glfw.GLFW.GLFW_DONT_CARE;
+        Bridge.maxH = h > 0 ? h : org.lwjgl.glfw.GLFW.GLFW_DONT_CARE;
+        org.lwjgl.glfw.GLFW.glfwSetWindowSizeLimits(window, Bridge.minW, Bridge.minH, Bridge.maxW, Bridge.maxH);
+        return true;
+    }
+
+    public static boolean SDL_RestoreWindow(long window) {
+        window = Bridge.real(window);
+        // Pojlib's GLFW has no glfwRestoreWindow; the Quest window is never minimized/maximized
+        return true;
+    }
+
+    public static boolean SDL_SetWindowBordered(long window, boolean bordered) {
+        window = Bridge.real(window);
+        org.lwjgl.glfw.GLFW.glfwSetWindowAttrib(window, org.lwjgl.glfw.GLFW.GLFW_DECORATED, bordered ? 1 : 0);
+        return true;
+    }
+
+    public static boolean SDL_SetWindowMouseGrab(long window, boolean grabbed) {
+        window = Bridge.real(window); return true; }
+
+    public static boolean SDL_SetWindowFullscreenMode(long window, SDL_DisplayMode mode) {
+        window = Bridge.real(window);
+        Bridge.setFullscreenMode(mode);
+        if (Bridge.fullscreen) SDL_SetWindowFullscreen(window, true);
+        return true;
+    }
+
+    public static SDL_DisplayMode SDL_GetWindowFullscreenMode(long window) {
+        window = Bridge.real(window); return Bridge.getFullscreenMode(); }
+
+    public static boolean SDL_SetWindowFullscreen(long window, boolean fullscreen) {
+        window = Bridge.real(window);
+        long monitor = Bridge.monitor();
+        if (fullscreen) {
+            if (monitor == MemoryUtil.NULL) return Bridge.fail("no monitor for fullscreen");
+            if (!Bridge.fullscreen) {
+                int[] x = {0}, y = {0}, w = {0}, h = {0};
+                org.lwjgl.glfw.GLFW.glfwGetWindowPos(window, x, y);
+                org.lwjgl.glfw.GLFW.glfwGetWindowSize(window, w, h);
+                Bridge.windowedX = x[0]; Bridge.windowedY = y[0]; Bridge.windowedW = w[0]; Bridge.windowedH = h[0];
+            }
+            SDL_DisplayMode m = Bridge.getFullscreenMode();
+            int[] v = Bridge.videoMode();
+            int mw = m != null ? m.w() : v[0], mh = m != null ? m.h() : v[1];
+            int hz = m != null ? Math.round(m.refresh_rate()) : v[2];
+            org.lwjgl.glfw.GLFW.glfwSetWindowMonitor(window, monitor, 0, 0, mw, mh, hz > 0 ? hz : org.lwjgl.glfw.GLFW.GLFW_DONT_CARE);
+            Bridge.fullscreen = true;
+        } else if (Bridge.fullscreen) {
+            org.lwjgl.glfw.GLFW.glfwSetWindowMonitor(window, MemoryUtil.NULL, Bridge.windowedX, Bridge.windowedY,
+                Math.max(Bridge.windowedW, 1), Math.max(Bridge.windowedH, 1), org.lwjgl.glfw.GLFW.GLFW_DONT_CARE);
+            Bridge.fullscreen = false;
+        }
+        return true;
+    }
+
+    // ------------------------------------------------------------------ displays
+
+    public static String SDL_GetCurrentVideoDriver() { return "minequest-glfw"; }
+
+    public static IntBuffer SDL_GetDisplays() {
+        IntBuffer b = MemoryUtil.memAllocInt(1);
+        b.put(0, Bridge.DISPLAY_ID);
+        return b;
+    }
+
+    public static int SDL_GetPrimaryDisplay() { return Bridge.DISPLAY_ID; }
+
+    public static int SDL_GetDisplayForWindow(long window) {
+        window = Bridge.real(window); return Bridge.DISPLAY_ID; }
+
+    public static String SDL_GetDisplayName(int displayID) {
+        long m = Bridge.monitor();
+        String n = m != MemoryUtil.NULL ? org.lwjgl.glfw.GLFW.glfwGetMonitorName(m) : null;
+        return n != null ? n : "MineQuest Display";
+    }
+
+    public static boolean SDL_GetDisplayBounds(int displayID, SDL_Rect rect) {
+        int[] v = Bridge.videoMode();
+        int[] x = {0}, y = {0};
+        long m = Bridge.monitor();
+        if (m != MemoryUtil.NULL) org.lwjgl.glfw.GLFW.glfwGetMonitorPos(m, x, y);
+        rect.x(x[0]).y(y[0]).w(v[0]).h(v[1]);
+        return true;
+    }
+
+    public static SDL_DisplayMode SDL_GetCurrentDisplayMode(int displayID) { return Bridge.currentMode(); }
+
+    public static SDL_DisplayMode SDL_GetDesktopDisplayMode(int displayID) { return Bridge.desktopMode(); }
+
+    /** One allocation (pointer array + mode structs), released by the caller through SDL_free. */
+    public static PointerBuffer SDL_GetFullscreenDisplayModes(int displayID) {
+        java.util.List<int[]> modes = new java.util.ArrayList<>();
+        long m = Bridge.monitor();
+        if (m != MemoryUtil.NULL) {
+            org.lwjgl.glfw.GLFWVidMode.Buffer vms = org.lwjgl.glfw.GLFW.glfwGetVideoModes(m);
+            if (vms != null) {
+                // SDL orders modes from largest to smallest
+                for (int i = vms.limit() - 1; i >= 0; i--) {
+                    org.lwjgl.glfw.GLFWVidMode vm = vms.get(i);
+                    modes.add(new int[]{vm.width(), vm.height(), vm.refreshRate()});
+                }
+            }
+        }
+        if (modes.isEmpty()) modes.add(Bridge.videoMode());
+        int n = modes.size();
+        long ptrBytes = (long) (n + 1) * Pointer.POINTER_SIZE;
+        long block = MemoryUtil.nmemCalloc(1, ptrBytes + (long) n * SDL_DisplayMode.SIZEOF);
+        for (int i = 0; i < n; i++) {
+            long modeAddr = block + ptrBytes + (long) i * SDL_DisplayMode.SIZEOF;
+            int[] v = modes.get(i);
+            minequest.sdlbridge.Bridge.fillModeAt(modeAddr, v[0], v[1], v[2]);
+            MemoryUtil.memPutAddress(block + (long) i * Pointer.POINTER_SIZE, modeAddr);
+        }
+        return MemoryUtil.memPointerBuffer(block, n);
+    }
+
+    public static boolean SDL_GetClosestFullscreenDisplayMode(int displayID, int w, int h, float refresh_rate,
+                                                              boolean include_high_density_modes, SDL_DisplayMode closest) {
+        PointerBuffer all = SDL_GetFullscreenDisplayModes(displayID);
+        try {
+            long best = MemoryUtil.NULL;
+            long bestScore = Long.MAX_VALUE;
+            for (int i = 0; i < all.remaining(); i++) {
+                long a = all.get(i);
+                int mw = SDL_DisplayMode.nw(a), mh = SDL_DisplayMode.nh(a);
+                if (mw < w || mh < h) continue;
+                long score = (long) (mw - w) * (mh - h) * 1000
+                    + (refresh_rate > 0 ? (long) Math.abs(SDL_DisplayMode.nrefresh_rate(a) - refresh_rate) : 0);
+                if (score < bestScore) { bestScore = score; best = a; }
+            }
+            if (best == MemoryUtil.NULL) return Bridge.fail("no matching display mode");
+            MemoryUtil.memCopy(best, closest.address(), SDL_DisplayMode.SIZEOF);
+            return true;
+        } finally {
+            MemoryUtil.nmemFree(all.address0());
+        }
+    }

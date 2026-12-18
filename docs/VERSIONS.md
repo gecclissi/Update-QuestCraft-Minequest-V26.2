@@ -1,6 +1,6 @@
 # Supported versions & mod stacks
 
-MineQuest supports 13 Minecraft: Java Edition versions. Each has its own curated, VR-friendly
+MineQuest supports 16 Minecraft: Java Edition versions (26.3, 26.4 and 26.4.1 pending their first APK build and headset test). Each has its own curated, VR-friendly
 mod list in [`../config/mods.json`](../config/mods.json). The list of exposed versions is in
 [`../config/supportedVersions.json`](../config/supportedVersions.json).
 
@@ -18,7 +18,10 @@ MineQuest ships **two** Java runtimes and picks one per version automatically
 
 | Version | Notes |
 |---|---|
-| **26.2** | Newest. Java 25; **fixed Sodium** (GLSL ES 320 shader) for terrain; camera-crash, quit-hang and controls fixes all apply. |
+| **26.4.1** | Newest, **not yet in the published APK / untested on the headset**. Same SDL3 bridge and fixed Sodium 0.9.4 (`sodium-26.4-fixed.jar`) as 26.4, same Vivecraft jar (`vivecraft-26.4-VR.jar`, accepts `26.4.x`). Mod list = 26.3 list **minus Continuity** (no 26.4 build), **Visuality** (its only build is for 26.3 and a mixin fails on 26.4) and **Controlling + Searchables** (their 26.4 builds require exactly 26.4; Fabric refuses them on 26.4.1). Whole list verified on a PC. |
+| **26.4** | **Not yet in the published APK / untested on the headset**. Vivecraft ported from upstream's unfinished `Multiloader-26.4` (alpha `1.3.19-a1`, "menuworlds do not work yet"). Mod list = 26.3 list minus Continuity and Visuality; Mod Menu is a release candidate (`22.0.0-rc.2`). Whole list verified on a PC. |
+| **26.3** | **Not yet in the published APK / untested on the headset**. Java 25; MC 26.3 uses **SDL3**, provided by the [SDL3 bridge](../sdl3-bridge/) on top of Pojlib's GLFW; Vivecraft OpenXR ported from the 26.2 build; **fixed Sodium 0.9.4** (`patch_26x_094.py`). Mod list = the 26.2 list at its 26.3 versions (Sound Physics Remastered is a beta). Needs Fabric Loader ≥ 0.20.1 (Sodium Extra); Pojlib always installs the latest loader. Whole list verified on a PC (loads, enters a world, Sodium/VR settings screens). |
+| **26.2** | Java 25; **fixed Sodium** (GLSL ES 320 shader) for terrain; camera-crash, quit-hang and controls fixes all apply. |
 | **26.1.2** | Java 25; **fixed Sodium** (same shader fix as 26.2, **plus a `GlProgram` bytecode patch** so Sodium 0.9.1 doesn't crash on world entry when the section-time uniform is absent); controls patched to match 1.21.x. |
 | 1.21.11 | Reference build for controls. **Sodium pinned to 0.8.13** to satisfy Sodium-Extra/Reese's. |
 | 1.21.10 | |
