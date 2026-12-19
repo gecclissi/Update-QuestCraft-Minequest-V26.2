@@ -20,30 +20,36 @@ AI-assisted project built on top of [QuestCraft](https://github.com/QuestCraftPl
 
 ## ⬇️ Install & play
 
-MineQuest is a **single, self-contained APK**. The file
-**`MineQuest-6.0.1-selfcontained.apk`** is **in this folder** (repo root).
+MineQuest is a **single, self-contained APK**. Download the latest one,
+**`MineQuest-6.1.9-selfcontained.apk`**, from the **[Releases page](https://github.com/gecclissi/Update-QuestCraft-Minequest-V26.2/releases/latest)** (the APK is too big
+to live in the repository itself).
 
-1. Copy `MineQuest-6.0.1-selfcontained.apk` to your Quest (via SideQuest, `adb install -r`, or a
+1. Copy `MineQuest-6.1.9-selfcontained.apk` to your Quest (via SideQuest, `adb install -r`, or a
    file manager) and install it.
 2. Open **MineQuest** from *Unknown Sources* in the headset.
 3. Sign in with **your own** Microsoft/Minecraft account (you must own Minecraft: Java Edition).
-4. Pick a version (26.2, 26.1.2, or any 1.21.x / 1.20.x / 1.19.x) and play.
+4. Pick a version (26.4.1, 26.4, 26.3, 26.2, 26.1.2, or any 1.21.x / 1.20.x / 1.19.x) and play.
+
+> **Coming from 6.0.1?** Since 6.1.x the APK is signed with a **new key** (the 6.0.1 key was
+> lost), so Android won't install it over 6.0.1. Back up
+> `/sdcard/Android/data/com.minequest.app/files` (your worlds are in `instances/*/saves`),
+> uninstall 6.0.1 **once**, then install 6.1.9. From 6.1.8 on you can simply install over the top.
 
 On first launch of each version, Pojlib downloads that version's libraries, assets and public
 mods (just like QuestCraft). Everything with **no** public host — the Java 25/22 runtimes and
 our two custom Vivecraft VR builds — is already **inside the APK**, so it works offline (on our
-side). To **update** later, always use `adb install -r` (or install over the top) to keep your
-worlds, instances and login — never uninstall.
+side). To **update** later (6.1.8 → 6.1.9 and newer), use `adb install -r` (or install over the
+top) to keep your worlds, instances and login.
 
 **Verify the download (optional, SHA-256):** if you want to check the APK isn't corrupted,
 compute its hash and compare it with this value:
 
 ```
-028134638771630e86e71f76b64fa8846597a487005b67a35b6afa1d5969ce14
+f7e9f55badb14a8219a799554c2e021cd3fc29c23ed30b80fdbb2df279036ad8
 ```
 
-- Windows: `Get-FileHash .\MineQuest-6.0.1-selfcontained.apk -Algorithm SHA256`
-- Linux/Mac: `sha256sum MineQuest-6.0.1-selfcontained.apk`
+- Windows: `Get-FileHash .\MineQuest-6.1.9-selfcontained.apk -Algorithm SHA256`
+- Linux/Mac: `sha256sum MineQuest-6.1.9-selfcontained.apk`
 
 ---
 
@@ -51,8 +57,8 @@ compute its hash and compare it with this value:
 
 QuestCraft already brings Minecraft: Java Edition to VR, officially targeting up to the 1.21.x
 line. MineQuest picks up from there and, with a lot of *AI pair-programming*, gets the
-**newest** releases (26.1.2 and 26.2) running in standalone VR — plus VR rendering and control
-fixes on the Quest 3.
+**newest** releases (26.1.2, 26.2, 26.3, 26.4 and 26.4.1) running in standalone VR — plus VR
+rendering and control fixes on the Quest 3.
 
 ### What we achieved
 
@@ -60,7 +66,7 @@ fixes on the Quest 3.
 |---|---|
 | **Newer MC versions** | Added **26.2** and **26.1.2** to the supported list, on top of 1.21.x / 1.20.x / 1.19.x, with the runtime + shader work below to make them actually run in VR. |
 | **Java 25 runtime** | MC 26.x needs Java 25 (upstream only ships Java 22). Added a second bundled runtime (`JRE-25.zip`) selected automatically per version (`util/JREUtils.java`, `install/Installer.java`). |
-| **Terrain shaders (26.x)** | Sodium 0.9.x shaders (`#version 330 core`) give black terrain on the Quest's MobileGlues/Adreno driver. Bundled Sodium jars with shaders converted to `#version 320 es` for 26.2 and 26.1.2. |
+| **Terrain shaders (26.x)** | Sodium 0.9.x shaders (`#version 330 core`) give black terrain on the Quest's MobileGlues/Adreno driver. Bundled Sodium jars with shaders converted to `#version 320 es` for 26.2 and 26.1.2. For 26.3+ (Sodium 0.9.4) the version lines stay desktop GLSL, because the game converts every shader itself (see below); the other fixes (no texture-buffer chunk fade, explicit casts) are kept. |
 | **World-entry crash (26.1.2)** | After the shader fix drops the `u_SectionTimeInfo` uniform, Sodium **0.9.1** (26.1.2) crashed on world entry. Added a branchless `GlProgram.bindUniform` bytecode patch so it degrades gracefully like Sodium 0.9.2 (26.2). |
 | **Sodium dependency pins** | Corrected Sodium versions for 1.21.11 (→0.8.13) and 1.21.1 (→0.8.12) so Fabric mod resolution doesn't fail on a clean install. All 13 versions audited, conflict-free. |
 | **Self-contained config** | Pojlib's version/mod lists repointed to a new `bundled:` scheme so they ship **inside the APK** instead of a remote/localhost host (`APIHandler.java`, `InstanceHandler.java`, `util/download/DownloadUtils.java`). |
@@ -70,19 +76,24 @@ fixes on the Quest 3.
 | **Self-contained APK** | The custom Vivecraft 26.x jars ship **inside the APK** (`pojlib/coremods/`), resolved by the `bundled:` scheme — no external host, no local server. |
 | **Curated mods** | Per-version mod lists (`config/mods.json`) for every supported version, VR-friendly and pinned to matching MC versions. |
 | **Menu fix** | `MineQuestMenuFix.cs` in the Unity XR wrapper. |
-| **MC 26.3 / 26.4 / 26.4.1 (in progress)** | 26.3 replaced GLFW with **SDL3**, which Pojlib's Android GLFW cannot provide. Added [`sdl3-bridge/`](sdl3-bridge/) (SDL3 implemented on top of GLFW, loaded by `install/Installer.java`), ported Vivecraft's OpenXR (Quest) branch to 26.3 (`patches/vivecraft-26.3.patch`), and converted Sodium 0.9.4's shaders to GLSL ES (`patch_26x_094.py`). 26.4 / 26.4.1 use the same bridge and Sodium fix plus a port of upstream's unfinished 26.4 Vivecraft (`patches/vivecraft-26.4.patch`). Verified on a PC; **not yet in an APK nor tested on the headset**. |
+| **MC 26.3 / 26.4 / 26.4.1** | **Tested in the headset (6.1.9).** 26.3 replaced GLFW with **SDL3**, which Pojlib's Android GLFW cannot provide: [`sdl3-bridge/`](sdl3-bridge/) implements SDL3 on top of GLFW and is merged into the Quest's LWJGL jar. Vivecraft's OpenXR (Quest) branch was ported to 26.3 (`patches/vivecraft-26.3.patch`) and 26.4 / 26.4.1 (`patches/vivecraft-26.4.patch`, on upstream's unfinished 26.4 work). |
+| **Shader compiler (26.3+)** | MC 26.3+ runs every OpenGL shader through **shaderc** (GLSL → SPIR-V) and **SPIRV-Cross** (SPIR-V → GLSL). Built both for Android (`release-assets/quest-natives/`) plus the LWJGL 3.3.3 Java side and the LWJGL 3.4 classes the game needs, rewritten for the Quest's 3.3.3 core ([`quest-lwjgl/`](quest-lwjgl/) → `quest-lwjgl-extras.jar`). |
+| **MobileGlues 2.0.1** | The graphics translator (desktop OpenGL → OpenGL ES) in the 6.0.1 APK could not handle the shaders 26.3+ produces (no text, menus or terrain). Replaced with MobileGlues **2.0.1** built from source; 26.2 checked with it too. |
+| **VR on 26.3+** | The Vivecraft 26.3/26.4 jars no longer carry desktop OpenXR loaders (the Quest's own loader is used) and use QuestCraft's modified `lwjgl-openxr` with OpenGL ES support. |
+| **26.3 startup crash** | The Quest's LWJGL has empty Vulkan stub classes; 26.3 reads struct fields from them at startup. Real LWJGL 3.3.3 Vulkan classes replace the stubs, **without** `org.lwjgl.vulkan.VK`, so the game still falls back to OpenGL. |
 
 ## Supported versions
 
 `26.4.1`\* · `26.4`\* · `26.3`\* · `26.2` · `26.1.2` · `1.21.11` · `1.21.10` · `1.21.8` · `1.21.5` ·
 `1.21.4` · `1.21.1` · `1.20.6` · `1.20.4` · `1.20.1` · `1.19.4` · `1.19.2`
 
-\* 26.3, 26.4 and 26.4.1 are in `config/` with their own VR, Sodium and SDL3-bridge builds and
-ship in **`MineQuest-6.1.0-selfcontained.apk`** (built with `scripts/repack_apk.py` from the 6.0.1
-APK; **not yet tested on the headset**). 6.1.0 is signed with a **new key** (the 6.0.1 key was
-lost): back up `/sdcard/Android/data/com.minequest.app/files` and uninstall 6.0.1 once before
-installing it. 26.4 / 26.4.1 share one Vivecraft build ported from upstream's unfinished 26.4
-branch (VR menu worlds may not work yet).
+\* New in 6.1.x. 26.3, 26.4, 26.4.1 and 26.2 were **tested in VR on a Quest 3** with
+`MineQuest-6.1.9-selfcontained.apk` (built with `scripts/repack_apk.py` from the 6.0.1 APK). The
+older versions are unchanged but were not re-tested on 6.1.9. 26.4 / 26.4.1 share one Vivecraft
+build ported from upstream's unfinished 26.4 branch.
+
+**Known issue:** Vivecraft's **Toggle Camera** (handheld screenshot camera) leaves part of the
+image frozen on 26.4.x — avoid it for now.
 
 Per-version mod stack and Java-runtime details in [docs/VERSIONS.md](docs/VERSIONS.md).
 
@@ -113,7 +124,7 @@ Full detail in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 ```
 (root)
 ├── README.md                                 ← you are here (everything important)
-├── MineQuest-6.0.1-selfcontained.apk         ← the app (install on Quest)
+├── MineQuest-*.apk                            ← build output (not in git — get it from Releases)
 ├── LICENSE                                    ← GPL-3.0 (umbrella, inherited from Pojlib)
 ├── LICENSES/                                  ← preserved upstream license texts
 ├── .gitignore
@@ -126,13 +137,15 @@ Full detail in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 ├── scripts/                                   ← build/deploy helpers (environment-specific paths)
 ├── docs/                                      ← architecture, building, versions, controls, mods, changes
 ├── sdl3-bridge/                               ← SDL3-on-GLFW bridge for MC 26.3+ (source, build, PC test)
+├── quest-lwjgl/                               ← LWJGL extras for 26.3+ (shaderc/spvc/vulkan classes, SPV, shaderc patch)
 ├── tools/lwjgl-linkcheck/                     ← checks every LWJGL/SDL call against the Quest's LWJGL
-└── release-assets/                           ← LGPL transparency jars (Vivecraft + Sodium + SDL3 bridge) + checksums
+└── release-assets/                           ← Vivecraft + Sodium + SDL3 bridge + LWJGL extras jars,
+                                                 quest-natives/ (MobileGlues, shaderc, SPIRV-Cross) + checksums
 ```
 
 ## Build it yourself (summary)
 
-**Just want to play?** Grab `MineQuest-6.0.1-selfcontained.apk` (in this folder) — see
+**Just want to play?** Grab `MineQuest-6.1.9-selfcontained.apk` from [Releases](https://github.com/gecclissi/Update-QuestCraft-Minequest-V26.2/releases/latest) — see
 [Install & play](#install-en) above; no building required.
 
 **Want to build?** MineQuest is a set of modifications on top of upstream projects, so building
@@ -160,7 +173,11 @@ in [LICENSES/](LICENSES/); the changes are in `patches/` (git diffs) and `src-mo
 |---|---|---|---|
 | **Pojlib** | [QuestCraftPlusPlus/Pojlib](https://github.com/QuestCraftPlusPlus/Pojlib) (branch `QuestCraft-6.0.1`) | **GPL-3.0** | `bundled:` scheme for config and jars (`APIHandler.java`, `InstanceHandler.java`, `util/download/DownloadUtils.java`); second Java 25 runtime per version (`util/JREUtils.java`, `install/Installer.java`) + `mods.json` / `supportedVersions.json`. |
 | **Vivecraft** | [Vivecraft/VivecraftMod](https://github.com/Vivecraft/VivecraftMod) | **LGPL-3.0** | `DeviceCompat.java` + `OpenXRStereoRenderer.java` (OpenXR right-eye/swapchain), `MCOpenXR.java` (camera crash), `HapticScheduler.java` (quit hang), `XRBinding.java` (Quest controls), build files. |
-| **Sodium** | [CaffeineMC/sodium](https://github.com/CaffeineMC/sodium) (via [Modrinth](https://modrinth.com/mod/sodium)) | **LGPL-3.0** | MC 26.x only: terrain shaders `#version 330 core` → `#version 320 es`; jars pinned in `release-assets/` (regenerate with `release-assets/shader-patch-scripts/`). Other versions download stock Sodium at runtime (unmodified). |
+| **Sodium** | [CaffeineMC/sodium](https://github.com/CaffeineMC/sodium) (via [Modrinth](https://modrinth.com/mod/sodium)) | **LGPL-3.0** | MC 26.x only: terrain shader fixes (26.1.2/26.2: `#version 330 core` → `#version 320 es`; 26.3+: no chunk-fade texture buffer, explicit casts); jars pinned in `release-assets/` (regenerate with `release-assets/shader-patch-scripts/`). Other versions download stock Sodium at runtime (unmodified). |
+| **MobileGlues** | [MobileGL-Dev/MobileGlues](https://github.com/MobileGL-Dev/MobileGlues) (commit `e341beb`, v2.0.1) | **LGPL-2.1** | **Unchanged**, built from source for arm64 (`release-assets/quest-natives/README.md`). |
+| **shaderc** | [google/shaderc](https://github.com/google/shaderc) (NDK 27 copy) | Apache-2.0 | Built for arm64 with `quest-lwjgl/shaderc-patch/` (backported `set_preserve_bindings`, one terrain-shader text fix). |
+| **SPIRV-Cross** | [KhronosGroup/SPIRV-Cross](https://github.com/KhronosGroup/SPIRV-Cross) (commit `6c09849`) | Apache-2.0 | Built for arm64; only the library file name changed. |
+| **LWJGL** | [LWJGL/lwjgl3](https://github.com/LWJGL/lwjgl3) | BSD-3-Clause | 3.3.3 shaderc/spvc/vulkan classes added unchanged (`VK.class` left out); a few 3.4 classes rewritten for the 3.3.3 core in `quest-lwjgl/src/`. |
 | **QCXR-XR-Wrapper** | [QuestCraftPlusPlus/QCXR-XR-Wrapper](https://github.com/QuestCraftPlusPlus/QCXR-XR-Wrapper) | **LGPL-3.0** | `MineQuestMenuFix.cs` + Unity/OpenXR project settings. |
 | **QuestCraft (launcher)** | [QuestCraftPlusPlus/QuestCraft](https://github.com/QuestCraftPlusPlus/QuestCraft) | see upstream | Unchanged (used as-is). |
 | **Wrapper-IL2CPP** | [QuestCraftPlusPlus/Wrapper-IL2CPP](https://github.com/QuestCraftPlusPlus/Wrapper-IL2CPP) | see upstream | Unchanged. |
@@ -251,30 +268,36 @@ comunidade e com auxílio de IA**, construído sobre
 
 ## ⬇️ Instalar e jogar
 
-O MineQuest é um **APK único e autossuficiente**. O arquivo
-**`MineQuest-6.0.1-selfcontained.apk`** está **nesta pasta** (raiz do projeto).
+O MineQuest é um **APK único e autossuficiente**. Baixe o mais recente,
+**`MineQuest-6.1.9-selfcontained.apk`**, na **[página de Releases](https://github.com/gecclissi/Update-QuestCraft-Minequest-V26.2/releases/latest)** (o APK é grande demais
+para ficar dentro do repositório).
 
-1. Copie o `MineQuest-6.0.1-selfcontained.apk` para o seu Quest (via SideQuest, `adb install -r`,
+1. Copie o `MineQuest-6.1.9-selfcontained.apk` para o seu Quest (via SideQuest, `adb install -r`,
    ou um gerenciador de arquivos) e instale.
 2. Abra o **MineQuest** em *Fontes desconhecidas* no headset.
 3. Faça login com a **sua** conta Microsoft/Minecraft (você precisa ter o Minecraft: Java).
-4. Escolha a versão (26.2, 26.1.2, ou qualquer 1.21.x / 1.20.x / 1.19.x) e jogue.
+4. Escolha a versão (26.4.1, 26.4, 26.3, 26.2, 26.1.2, ou qualquer 1.21.x / 1.20.x / 1.19.x) e jogue.
+
+> **Vindo da 6.0.1?** Desde a 6.1.x o APK é assinado com uma **chave nova** (a chave da 6.0.1 se
+> perdeu), então o Android não instala por cima da 6.0.1. Faça uma cópia de segurança de
+> `/sdcard/Android/data/com.minequest.app/files` (seus mundos ficam em `instances/*/saves`),
+> desinstale a 6.0.1 **uma vez** e instale a 6.1.9. Da 6.1.8 em diante é só instalar por cima.
 
 No primeiro uso de cada versão, o Pojlib baixa as bibliotecas, assets e mods públicos daquela
 versão (igual ao QuestCraft). Tudo que **não** tem host público — os runtimes Java 25/22 e os
 nossos dois Vivecraft VR personalizados — já vem **dentro do APK**, então funciona offline (do
-nosso lado). Para **atualizar** depois, sempre use `adb install -r` (ou instale por cima) para
-manter seus mundos, instâncias e login — nunca desinstale.
+nosso lado). Para **atualizar** depois (6.1.8 → 6.1.9 e mais novas), use `adb install -r` (ou
+instale por cima) para manter seus mundos, instâncias e login.
 
 **Verificar o download (opcional, SHA-256):** se quiser conferir que a APK não veio corrompida,
 gere o hash dela e compare com este valor:
 
 ```
-028134638771630e86e71f76b64fa8846597a487005b67a35b6afa1d5969ce14
+f7e9f55badb14a8219a799554c2e021cd3fc29c23ed30b80fdbb2df279036ad8
 ```
 
-- Windows: `Get-FileHash .\MineQuest-6.0.1-selfcontained.apk -Algorithm SHA256`
-- Linux/Mac: `sha256sum MineQuest-6.0.1-selfcontained.apk`
+- Windows: `Get-FileHash .\MineQuest-6.1.9-selfcontained.apk -Algorithm SHA256`
+- Linux/Mac: `sha256sum MineQuest-6.1.9-selfcontained.apk`
 
 ---
 
@@ -282,8 +305,8 @@ gere o hash dela e compare com este valor:
 
 O QuestCraft já leva o Minecraft: Java Edition para VR, mirando oficialmente até a linha 1.21.x.
 O MineQuest continua daí e, com bastante *AI-pair-programming*, coloca as versões **mais novas**
-(26.1.2 e 26.2) rodando em VR standalone — além de correções de renderização e controles VR no
-Quest 3.
+(26.1.2, 26.2, 26.3, 26.4 e 26.4.1) rodando em VR standalone — além de correções de renderização
+e controles VR no Quest 3.
 
 ### O que conseguimos
 
@@ -291,7 +314,7 @@ Quest 3.
 |---|---|
 | **Versões novas do MC** | Adicionadas **26.2** e **26.1.2** à lista suportada, além de 1.21.x / 1.20.x / 1.19.x, com o trabalho de runtime + shaders abaixo para rodarem de fato em VR. |
 | **Runtime Java 25** | MC 26.x precisa de Java 25 (o upstream só traz Java 22). Adicionado um segundo runtime embutido (`JRE-25.zip`) selecionado automaticamente por versão (`util/JREUtils.java`, `install/Installer.java`). |
-| **Shaders de terreno (26.x)** | Os shaders do Sodium 0.9.x (`#version 330 core`) dão terreno preto no driver MobileGlues/Adreno do Quest. Jars do Sodium com shaders convertidos para `#version 320 es` para 26.2 e 26.1.2. |
+| **Shaders de terreno (26.x)** | Os shaders do Sodium 0.9.x (`#version 330 core`) dão terreno preto no driver MobileGlues/Adreno do Quest. Jars do Sodium com shaders convertidos para `#version 320 es` para 26.2 e 26.1.2. Na 26.3+ (Sodium 0.9.4) a linha de versão continua a de computador, porque o próprio jogo converte todos os shaders (veja abaixo); as outras correções (sem o buffer de textura do fade dos chunks, conversões explícitas) continuam. |
 | **Crash ao entrar no mundo (26.1.2)** | Depois da correção de shader que remove o uniform `u_SectionTimeInfo`, o Sodium **0.9.1** (26.1.2) crashava ao entrar no mundo. Adicionado um patch de bytecode branchless em `GlProgram.bindUniform` para degradar suavemente como o Sodium 0.9.2 (26.2). |
 | **Pins de dependência do Sodium** | Versões do Sodium corrigidas para 1.21.11 (→0.8.13) e 1.21.1 (→0.8.12) para a resolução de mods do Fabric não falhar num install limpo. Todas as 13 versões auditadas sem conflito. |
 | **Config autossuficiente** | Listas de versões/mods do Pojlib repontadas para um novo esquema `bundled:` para virem **dentro do APK** em vez de um host remoto/localhost (`APIHandler.java`, `InstanceHandler.java`, `util/download/DownloadUtils.java`). |
@@ -301,19 +324,24 @@ Quest 3.
 | **APK autossuficiente** | Os jars Vivecraft 26.x personalizados vêm **dentro do APK** (`pojlib/coremods/`) e são resolvidos pelo esquema `bundled:` — sem host externo, sem servidor local. |
 | **Mods selecionados** | Listas de mods por versão (`config/mods.json`) para cada versão suportada, VR-friendly e fixadas nas versões de MC correspondentes. |
 | **Correção do menu** | `MineQuestMenuFix.cs` no wrapper Unity XR. |
-| **MC 26.3 / 26.4 / 26.4.1 (em andamento)** | A 26.3 trocou o GLFW pelo **SDL3**, que o GLFW Android do Pojlib não oferece. Adicionada a [`sdl3-bridge/`](sdl3-bridge/) (SDL3 implementado em cima do GLFW, carregado pelo `install/Installer.java`), portado o ramo OpenXR (Quest) do Vivecraft para a 26.3 (`patches/vivecraft-26.3.patch`) e convertidos os shaders do Sodium 0.9.4 para GLSL ES (`patch_26x_094.py`). 26.4 / 26.4.1 usam a mesma ponte e correção do Sodium, mais um port do Vivecraft 26.4 inacabado do upstream (`patches/vivecraft-26.4.patch`). Verificado no PC; **ainda não está num APK nem foi testado no óculos**. |
+| **MC 26.3 / 26.4 / 26.4.1** | **Testadas no óculos (6.1.9).** A 26.3 trocou o GLFW pelo **SDL3**, que o GLFW Android do Pojlib não oferece: a [`sdl3-bridge/`](sdl3-bridge/) implementa o SDL3 em cima do GLFW e é juntada ao jar LWJGL do Quest. O ramo OpenXR (Quest) do Vivecraft foi portado para a 26.3 (`patches/vivecraft-26.3.patch`) e para a 26.4 / 26.4.1 (`patches/vivecraft-26.4.patch`, sobre o trabalho 26.4 inacabado do upstream). |
+| **Compilador de shaders (26.3+)** | O MC 26.3+ passa todo shader OpenGL pelo **shaderc** (GLSL → SPIR-V) e pelo **SPIRV-Cross** (SPIR-V → GLSL). Os dois foram compilados para Android (`release-assets/quest-natives/`), junto com a parte Java do LWJGL 3.3.3 e as classes do LWJGL 3.4 que o jogo usa, reescritas para o núcleo 3.3.3 do Quest ([`quest-lwjgl/`](quest-lwjgl/) → `quest-lwjgl-extras.jar`). |
+| **MobileGlues 2.0.1** | O tradutor de gráficos (OpenGL de computador → OpenGL ES) do APK 6.0.1 não aguentava os shaders da 26.3+ (sem textos, menus nem terreno). Trocado pelo MobileGlues **2.0.1** compilado do código-fonte; a 26.2 também foi conferida com ele. |
+| **VR na 26.3+** | Os jars Vivecraft 26.3/26.4 não trazem mais os carregadores OpenXR de computador (usa o do próprio Quest) e usam o `lwjgl-openxr` modificado do QuestCraft, com suporte a OpenGL ES. |
+| **Fechamento ao abrir a 26.3** | O LWJGL do Quest tem classes Vulkan vazias; a 26.3 lê campos delas ao iniciar. As classes Vulkan verdadeiras do LWJGL 3.3.3 substituem as vazias, **sem** a `org.lwjgl.vulkan.VK`, para o jogo continuar usando OpenGL. |
 
 ## Versões suportadas
 
 `26.4.1`\* · `26.4`\* · `26.3`\* · `26.2` · `26.1.2` · `1.21.11` · `1.21.10` · `1.21.8` · `1.21.5` ·
 `1.21.4` · `1.21.1` · `1.20.6` · `1.20.4` · `1.20.1` · `1.19.4` · `1.19.2`
 
-\* 26.3, 26.4 e 26.4.1 já estão em `config/` com seus próprios builds de VR, Sodium e ponte SDL3
-e vêm no **`MineQuest-6.1.0-selfcontained.apk`** (montado com `scripts/repack_apk.py` a partir do
-APK 6.0.1; **ainda não testado no óculos**). O 6.1.0 é assinado com uma **chave nova** (a chave do
-6.0.1 se perdeu): faça backup de `/sdcard/Android/data/com.minequest.app/files` e desinstale o
-6.0.1 uma vez antes de instalar. 26.4 / 26.4.1 usam um único build do Vivecraft, portado do ramo 26.4 inacabado do
-upstream (os "menu worlds" do VR podem não funcionar ainda).
+\* Novas na 6.1.x. A 26.3, a 26.4, a 26.4.1 e a 26.2 foram **testadas em VR num Quest 3** com o
+`MineQuest-6.1.9-selfcontained.apk` (montado com `scripts/repack_apk.py` a partir do APK 6.0.1). As
+versões mais antigas não mudaram, mas não foram testadas de novo na 6.1.9. 26.4 / 26.4.1 usam um
+único build do Vivecraft, portado do ramo 26.4 inacabado do upstream.
+
+**Problema conhecido:** o **Toggle Camera** do Vivecraft (câmera de fotos de mão) deixa parte da
+imagem congelada na 26.4.x — evite usar por enquanto.
 
 Detalhes do stack de mods e do runtime Java por versão em [docs/VERSIONS.md](docs/VERSIONS.md).
 
@@ -344,7 +372,7 @@ Detalhe completo em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 ```
 (raiz)
 ├── README.md                                 ← você está aqui (tudo importante)
-├── MineQuest-6.0.1-selfcontained.apk         ← o app (instale no Quest)
+├── MineQuest-*.apk                            ← saída do build (fora do git — baixe em Releases)
 ├── LICENSE                                    ← GPL-3.0 (guarda-chuva, herdado do Pojlib)
 ├── LICENSES/                                  ← textos de licença upstream preservados
 ├── .gitignore
@@ -357,13 +385,15 @@ Detalhe completo em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 ├── scripts/                                   ← helpers de build/deploy (caminhos do ambiente)
 ├── docs/                                      ← arquitetura, build, versões, controles, mods, changes
 ├── sdl3-bridge/                               ← ponte SDL3-sobre-GLFW para MC 26.3+ (código, build, teste no PC)
+├── quest-lwjgl/                               ← extras LWJGL p/ 26.3+ (classes shaderc/spvc/vulkan, SPV, patch do shaderc)
 ├── tools/lwjgl-linkcheck/                     ← confere cada chamada LWJGL/SDL contra o LWJGL do Quest
-└── release-assets/                           ← jars LGPL de transparência (Vivecraft + Sodium + ponte SDL3) + checksums
+└── release-assets/                           ← jars Vivecraft + Sodium + ponte SDL3 + extras LWJGL,
+                                                 quest-natives/ (MobileGlues, shaderc, SPIRV-Cross) + checksums
 ```
 
 ## Compilar você mesmo (resumo)
 
-**Só quer jogar?** Pegue o `MineQuest-6.0.1-selfcontained.apk` (nesta pasta) — veja
+**Só quer jogar?** Pegue o `MineQuest-6.1.9-selfcontained.apk` em [Releases](https://github.com/gecclissi/Update-QuestCraft-Minequest-V26.2/releases/latest) — veja
 [Instalar e jogar](#install-pt) acima; não precisa compilar nada.
 
 **Quer compilar?** O MineQuest é um conjunto de modificações sobre projetos upstream, então
@@ -392,7 +422,11 @@ licenças estão em [LICENSES/](LICENSES/); as mudanças estão em `patches/` (g
 |---|---|---|---|
 | **Pojlib** | [QuestCraftPlusPlus/Pojlib](https://github.com/QuestCraftPlusPlus/Pojlib) (branch `QuestCraft-6.0.1`) | **GPL-3.0** | Esquema `bundled:` p/ config e jars (`APIHandler.java`, `InstanceHandler.java`, `util/download/DownloadUtils.java`); segundo runtime Java 25 por versão (`util/JREUtils.java`, `install/Installer.java`) + `mods.json` / `supportedVersions.json`. |
 | **Vivecraft** | [Vivecraft/VivecraftMod](https://github.com/Vivecraft/VivecraftMod) | **LGPL-3.0** | `DeviceCompat.java` + `OpenXRStereoRenderer.java` (olho direito/swapchain OpenXR), `MCOpenXR.java` (crash da câmera), `HapticScheduler.java` (travada ao sair), `XRBinding.java` (controles Quest), arquivos de build. |
-| **Sodium** | [CaffeineMC/sodium](https://github.com/CaffeineMC/sodium) (via [Modrinth](https://modrinth.com/mod/sodium)) | **LGPL-3.0** | Só MC 26.x: shaders de terreno de `#version 330 core` → `#version 320 es`; jars fixados em `release-assets/` (regenerar com `release-assets/shader-patch-scripts/`). Outras versões baixam o Sodium stock em runtime (sem modificação). |
+| **Sodium** | [CaffeineMC/sodium](https://github.com/CaffeineMC/sodium) (via [Modrinth](https://modrinth.com/mod/sodium)) | **LGPL-3.0** | Só MC 26.x: correções nos shaders de terreno (26.1.2/26.2: `#version 330 core` → `#version 320 es`; 26.3+: sem o buffer de textura do fade dos chunks, conversões explícitas); jars fixados em `release-assets/` (regenerar com `release-assets/shader-patch-scripts/`). Outras versões baixam o Sodium stock em runtime (sem modificação). |
+| **MobileGlues** | [MobileGL-Dev/MobileGlues](https://github.com/MobileGL-Dev/MobileGlues) (commit `e341beb`, v2.0.1) | **LGPL-2.1** | **Sem modificação**, compilado do código-fonte para arm64 (`release-assets/quest-natives/README.md`). |
+| **shaderc** | [google/shaderc](https://github.com/google/shaderc) (cópia do NDK 27) | Apache-2.0 | Compilado para arm64 com `quest-lwjgl/shaderc-patch/` (`set_preserve_bindings` trazido de versão nova, uma correção de texto no shader do terreno). |
+| **SPIRV-Cross** | [KhronosGroup/SPIRV-Cross](https://github.com/KhronosGroup/SPIRV-Cross) (commit `6c09849`) | Apache-2.0 | Compilado para arm64; só o nome do arquivo da biblioteca mudou. |
+| **LWJGL** | [LWJGL/lwjgl3](https://github.com/LWJGL/lwjgl3) | BSD-3-Clause | Classes 3.3.3 de shaderc/spvc/vulkan adicionadas sem modificação (sem a `VK.class`); algumas classes 3.4 reescritas para o núcleo 3.3.3 em `quest-lwjgl/src/`. |
 | **QCXR-XR-Wrapper** | [QuestCraftPlusPlus/QCXR-XR-Wrapper](https://github.com/QuestCraftPlusPlus/QCXR-XR-Wrapper) | **LGPL-3.0** | `MineQuestMenuFix.cs` + settings do projeto Unity/OpenXR. |
 | **QuestCraft (launcher)** | [QuestCraftPlusPlus/QuestCraft](https://github.com/QuestCraftPlusPlus/QuestCraft) | ver repo upstream | Sem modificação (usado como está). |
 | **Wrapper-IL2CPP** | [QuestCraftPlusPlus/Wrapper-IL2CPP](https://github.com/QuestCraftPlusPlus/Wrapper-IL2CPP) | ver repo upstream | Sem modificação. |
