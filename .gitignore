@@ -48,3 +48,6 @@ UserSettings/     # Unity
 *.iml
 .DS_Store
 Thumbs.db
+
+# Python caches
+__pycache__/

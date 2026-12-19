@@ -1,0 +1,10 @@
+    // The bridge has no SDL property sets: every lookup returns the caller's default. Only used by
+    // desktop code paths (Vivecraft's PC OpenXR binding, Minecraft's Direct3D 12 surface), never on
+    // the Quest; replacing the official class also removes its LWJGL 3.4-only JNI calls.
+    public static long SDL_GetPointerProperty(int props, CharSequence name, long default_value) {
+        return default_value;
+    }
+
+    public static long SDL_GetNumberProperty(int props, CharSequence name, long default_value) {
+        return default_value;
+    }

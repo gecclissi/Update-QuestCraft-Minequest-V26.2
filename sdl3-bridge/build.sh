@@ -15,7 +15,7 @@ MAVEN=https://repo1.maven.org/maven2/org/lwjgl
 
 # SDL classes whose functions we reimplement (every one Minecraft 26.3+ calls into).
 REPLACED="SDL SDLClipboard SDLError SDLEvents SDLHints SDLInit SDLKeyboard SDLLog SDLMessageBox \
-SDLMisc SDLMouse SDLPixels SDLPlatform SDLStdinc SDLSurface SDLTimer SDLVideo SDLVulkan"
+SDLMisc SDLMouse SDLPixels SDLPlatform SDLProperties SDLStdinc SDLSurface SDLTimer SDLVideo SDLVulkan"
 
 mkdir -p deps
 for a in lwjgl lwjgl-glfw lwjgl-opengl lwjgl-sdl lwjgl-vulkan; do
@@ -35,6 +35,10 @@ rm -rf build && mkdir -p build/gen build/classes build/jar
 (cd build/jar && "$JAR" xf "../../deps/lwjgl-sdl-$LWJGL.jar")
 rm -rf build/jar/META-INF/versions build/jar/module-info.class
 for c in $REPLACED; do rm -f "build/jar/org/lwjgl/sdl/$c.class" build/jar/org/lwjgl/sdl/"$c"\$*.class; done
+# LWJGL 3.4 callback classes Minecraft uses, which need Callback$Descriptor (missing from the Quest's
+# LWJGL 3.3.3 core): rewritten in 3.3.3 style in ../quest-lwjgl (shipped in quest-lwjgl-extras.jar)
+OVERRIDDEN="SDL_LogOutputFunction SDL_LogOutputFunctionI"
+for c in $OVERRIDDEN; do rm -f "build/jar/org/lwjgl/sdl/$c.class" build/jar/org/lwjgl/sdl/"$c"\$*.class; done
 cp -r build/classes/. build/jar/
 
 cat > build/MANIFEST.MF <<EOF

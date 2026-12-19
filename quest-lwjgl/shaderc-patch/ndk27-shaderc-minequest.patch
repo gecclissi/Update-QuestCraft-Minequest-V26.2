@@ -1,0 +1,149 @@
+--- a/libshaderc/include/shaderc/shaderc.h
++++ b/libshaderc/include/shaderc/shaderc.h
+@@ -404,6 +404,10 @@
+ 
+ // Sets whether the compiler should automatically assign bindings to uniforms
+ // that aren't already explicitly bound in the shader source.
++// MineQuest backport: keep unused bindings when optimizing.
++SHADERC_EXPORT void shaderc_compile_options_set_preserve_bindings(
++    shaderc_compile_options_t options, bool preserve_bindings);
++
+ SHADERC_EXPORT void shaderc_compile_options_set_auto_bind_uniforms(
+     shaderc_compile_options_t options, bool auto_bind);
+ 
+--- a/libshaderc/src/shaderc.cc
++++ b/libshaderc/src/shaderc.cc
+@@ -17,6 +17,7 @@
+ #include <cstdint>
+ #include <memory>
+ #include <sstream>
++#include <string>
+ #include <vector>
+ 
+ #include "libshaderc_util/compiler.h"
+@@ -496,6 +497,11 @@
+   options->compiler.SetLimit(CompilerLimit(limit), value);
+ }
+ 
++void shaderc_compile_options_set_preserve_bindings(
++    shaderc_compile_options_t options, bool preserve_bindings) {
++  options->compiler.SetPreserveBindings(preserve_bindings);
++}
++
+ void shaderc_compile_options_set_auto_bind_uniforms(
+     shaderc_compile_options_t options, bool auto_bind) {
+   options->compiler.SetAutoBindUniforms(auto_bind);
+@@ -657,11 +663,44 @@
+ }
+ }  // anonymous namespace
+ 
++namespace {
++// MineQuest (Quest / MobileGlues): Minecraft 26.x's terrain vertex shader passes its
++// usamplerBuffer to a helper function as a parameter (decodeVertex(usamplerBuffer vertexBuffer,
++// ...)). On the Quest the parameter is lost on the way to the Adreno driver
++// ("'vertexBuffer' : undeclared identifier"). Rewrite that helper to read the global sampler
++// directly: same result, no opaque-typed function parameter. Other shaders are left untouched.
++void MineQuestReplaceAll(std::string& s, const std::string& from, const std::string& to) {
++  for (size_t pos = s.find(from); pos != std::string::npos; pos = s.find(from, pos + to.size()))
++    s.replace(pos, from.size(), to);
++}
++
++bool MineQuestFixSource(const char* text, size_t size, std::string* out) {
++  if (!text) return false;
++  std::string s(text, size);
++  const std::string sig = "decodeVertex(usamplerBuffer vertexBuffer, ";
++  if (s.find(sig) == std::string::npos ||
++      s.find("usamplerBuffer TerrainVertexBuffer") == std::string::npos)
++    return false;
++  MineQuestReplaceAll(s, sig, "decodeVertex(");
++  MineQuestReplaceAll(s, "texelFetch(vertexBuffer,", "texelFetch(TerrainVertexBuffer,");
++  MineQuestReplaceAll(s, "decodeVertex(TerrainVertexBuffer, ", "decodeVertex(");
++  *out = s;
++  return true;
++}
++}  // namespace
++
+ shaderc_compilation_result_t shaderc_compile_into_spv(
+     const shaderc_compiler_t compiler, const char* source_text,
+     size_t source_text_size, shaderc_shader_kind shader_kind,
+     const char* input_file_name, const char* entry_point_name,
+     const shaderc_compile_options_t additional_options) {
++  std::string fixed;
++  if (MineQuestFixSource(source_text, source_text_size, &fixed)) {
++    return CompileToSpecifiedOutputType(
++        compiler, fixed.data(), fixed.size(), shader_kind, input_file_name,
++        entry_point_name, additional_options,
++        shaderc_util::Compiler::OutputType::SpirvBinary);
++  }
+   return CompileToSpecifiedOutputType(
+       compiler, source_text, source_text_size, shader_kind, input_file_name,
+       entry_point_name, additional_options,
+--- a/libshaderc_util/include/libshaderc_util/compiler.h
++++ b/libshaderc_util/include/libshaderc_util/compiler.h
+@@ -223,6 +223,11 @@
+   // effect if multiple calls of this method exist.
+   void SetOptimizationLevel(OptimizationLevel level);
+ 
++  // MineQuest backport: when true, the optimizer keeps unused bindings.
++  void SetPreserveBindings(bool preserve_bindings) {
++    preserve_bindings_ = preserve_bindings;
++  }
++
+   // Enables or disables HLSL legalization passes.
+   void EnableHlslLegalization(bool hlsl_legalization_enabled);
+ 
+@@ -477,6 +482,9 @@
+   // Optimization passes to be applied.
+   std::vector<PassId> enabled_opt_passes_;
+ 
++  // MineQuest backport: preserve unused descriptor bindings when optimizing.
++  bool preserve_bindings_ = false;
++
+   // The target environment to compile with. This controls the glslang
+   // EshMessages bitmask, which determines which dialect of GLSL and which
+   // SPIR-V codegen semantics are used. This impacts the warning & error
+--- a/libshaderc_util/src/compiler.cc
++++ b/libshaderc_util/src/compiler.cc
+@@ -350,7 +350,8 @@
+   if (!opt_passes.empty()) {
+     std::string opt_errors;
+     if (!SpirvToolsOptimize(target_env_, target_env_version_,
+-                            opt_passes, &spirv, &opt_errors)) {
++                            opt_passes, &spirv, &opt_errors,
++                            preserve_bindings_)) {
+       *error_stream << "shaderc: internal error: compilation succeeded but "
+                        "failed to optimize: "
+                     << opt_errors << "\n";
+--- a/libshaderc_util/include/libshaderc_util/spirv_tools_wrapper.h
++++ b/libshaderc_util/include/libshaderc_util/spirv_tools_wrapper.h
+@@ -60,7 +60,8 @@
+ bool SpirvToolsOptimize(Compiler::TargetEnv env,
+                         Compiler::TargetEnvVersion version,
+                         const std::vector<PassId>& enabled_passes,
+-                        std::vector<uint32_t>* binary, std::string* errors);
++                        std::vector<uint32_t>* binary, std::string* errors,
++                        bool preserve_bindings = false);
+ 
+ }  // namespace shaderc_util
+ 
+--- a/libshaderc_util/src/spirv_tools_wrapper.cc
++++ b/libshaderc_util/src/spirv_tools_wrapper.cc
+@@ -108,7 +108,8 @@
+ bool SpirvToolsOptimize(Compiler::TargetEnv env,
+                         Compiler::TargetEnvVersion version,
+                         const std::vector<PassId>& enabled_passes,
+-                        std::vector<uint32_t>* binary, std::string* errors) {
++                        std::vector<uint32_t>* binary, std::string* errors,
++                        bool preserve_bindings) {
+   errors->clear();
+   if (enabled_passes.empty()) return true;
+   if (std::all_of(
+@@ -128,6 +129,8 @@
+   spvtools::OptimizerOptions opt_opts;
+   opt_opts.set_validator_options(val_opts);
+   opt_opts.set_run_validator(true);
++  // MineQuest backport (shaderc >= 2023.x): keep unused descriptor bindings
++  opt_opts.set_preserve_bindings(preserve_bindings);
+ 
+   spvtools::Optimizer optimizer(GetSpirvToolsTargetEnv(env, version));
+ 

@@ -3,9 +3,10 @@ Sodium 0.9.4 (MC 26.3 / 26.4 / 26.4.1) -> GLSL ES 3.20 terrain shaders for the Q
 
 Same four fixes as the shipped sodium-26.2-fixed.jar (Sodium 0.9.2), adapted to 0.9.4's
 rewritten shaders:
-  1. version line(s) -> "#version 320 es" + default precisions
-     (0.9.4: vertex "#version 330" + "#extension GL_ARB_separate_shader_objects : require",
-      fragment "#version 460 core"; the extension does not exist in GLSL ES)
+  1. (dropped for 26.3+) the version lines stay desktop GLSL. MC 26.3+ runs every shader through
+     shaderc -> SPIR-V -> SPIRV-Cross itself (GlPipelineRecompiler); a "#version 320 es" source
+     comes out with an invalid "es" version line that the Adreno driver rejects
+     ("Unsupported or invalid OpenGL ES version"), which crashed the game on world load.
   2. drop the chunk fade-in: remove the isamplerBuffer u_SectionTimeInfo uniform and its
      texelFetch, set v_fadeFactor = 1.0  (texture buffers are what broke terrain on MobileGlues)
   3. explicit vec3() for uvec3 * float in _get_draw_translation   (no implicit conversions in ES)
@@ -24,11 +25,9 @@ VSH = "assets/sodium/shaders/blocks/block_layer_opaque.vsh"
 FSH = "assets/sodium/shaders/blocks/block_layer_opaque.fsh"
 GLSL = "assets/sodium/shaders/include/chunk_vertex.glsl"
 
-ES_HEADER = "#version 320 es\nprecision highp float;\nprecision highp int;\n"
 
 EDITS = {
     VSH: [
-        ("#version 330\n#extension GL_ARB_separate_shader_objects : require\n", ES_HEADER),
         ("uniform isamplerBuffer u_SectionTimeInfo;\n", ""),
         ("    return _get_relative_chunk_coord(pos) * vec3(16.0);",
          "    return vec3(_get_relative_chunk_coord(pos)) * vec3(16.0);"),
@@ -39,7 +38,6 @@ EDITS = {
 """, "    v_fadeFactor = 1.0;\n"),
     ],
     FSH: [
-        ("#version 460 core\n", ES_HEADER),
     ],
     GLSL: [
         ("    _vert_position = (_deinterleave_u20x3(a_Position) * VERTEX_SCALE) + VERTEX_OFFSET;",
@@ -55,10 +53,10 @@ def patch(text, name):
             raise SystemExit(f"{name}: expected 1 match, found {n}: {old.splitlines()[0]!r}")
         text = text.replace(old, new)
     if name == VSH:
-        for gone in ("samplerBuffer", "u_SectionTimeInfo", "GL_ARB_separate_shader_objects"):
+        for gone in ("samplerBuffer", "u_SectionTimeInfo"):
             assert gone not in text, gone
-    if "#version 330" in text or "#version 460" in text:
-        raise SystemExit(f"{name}: desktop #version left")
+    if "#version 320 es" in text:
+        raise SystemExit(f"{name}: GLSL ES #version breaks MC 26.3+ (see fix 1)")
     return text
 
 

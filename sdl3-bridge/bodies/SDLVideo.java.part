@@ -8,9 +8,13 @@
     public static boolean SDL_GL_GetAttribute(int attr, IntBuffer value) {
         int v;
         long w = Bridge.window;
-        if (w != MemoryUtil.NULL && attr == SDL_GL_CONTEXT_MAJOR_VERSION) {
-            v = org.lwjgl.glfw.GLFW.glfwGetWindowAttrib(w, org.lwjgl.glfw.GLFW.GLFW_CONTEXT_VERSION_MAJOR);
-        } else if (w != MemoryUtil.NULL && attr == SDL_GL_CONTEXT_MINOR_VERSION) {
+        int glfwMajor = (w != MemoryUtil.NULL
+            && (attr == SDL_GL_CONTEXT_MAJOR_VERSION || attr == SDL_GL_CONTEXT_MINOR_VERSION))
+            ? org.lwjgl.glfw.GLFW.glfwGetWindowAttrib(w, org.lwjgl.glfw.GLFW.GLFW_CONTEXT_VERSION_MAJOR)
+            : 0;
+        if (glfwMajor > 0 && attr == SDL_GL_CONTEXT_MAJOR_VERSION) {
+            v = glfwMajor;
+        } else if (glfwMajor > 0 && attr == SDL_GL_CONTEXT_MINOR_VERSION) {
             v = org.lwjgl.glfw.GLFW.glfwGetWindowAttrib(w, org.lwjgl.glfw.GLFW.GLFW_CONTEXT_VERSION_MINOR);
         } else {
             Integer s = Bridge.glAttribs.get(attr);

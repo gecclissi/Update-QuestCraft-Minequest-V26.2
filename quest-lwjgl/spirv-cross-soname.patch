@@ -1,0 +1,13 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 8e5129c..dd03595 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -420,6 +420,8 @@ if (SPIRV_CROSS_SHARED)
+ 	endif()
+ 
+ 	target_compile_definitions(spirv-cross-c-shared PRIVATE SPVC_EXPORT_SYMBOLS)
++	# MineQuest: LWJGL loads "spirv-cross"; a distinct soname avoids clashing with the APK's older libspirv-cross-c-shared.so
++	set_target_properties(spirv-cross-c-shared PROPERTIES OUTPUT_NAME spirv-cross)
+ 
+ 	set_target_properties(spirv-cross-c-shared PROPERTIES
+ 			VERSION ${SPIRV_CROSS_VERSION}
